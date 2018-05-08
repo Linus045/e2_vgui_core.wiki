@@ -11,7 +11,7 @@
 * `wire_vgui_permissionDefault <Permission-Level>` - sets the permissions of creating vgui panels with e2
 ```
 Permissions-Levels:
-* -1 - DEFAULT:use ulx permissions (will use 1 if no ulx is installed).
+* -1  - DEFAULT:use ulx permissions (will use 1 if no ulx is installed).
 *  0  - all players can create on everyone.
 *  1  - players can create only on their client.
 *  2  - only admins and superadmins can use it (on everyone)
