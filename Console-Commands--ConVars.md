@@ -8,9 +8,9 @@
 * `wire_vgui_maxPanels <Number>`-sets the amount of vgui panels a player can create in total
 * `wire_vgui_maxPanelsPerSecond <Number>` - sets the amount of panels a player can create per second
 
-* `wire_vgui_permissionDefault <Number>` - sets the permissions of creating vgui panels with e2
+* `wire_vgui_permissionDefault <Permission-Level>` - sets the permissions of creating vgui panels with e2
 ```
-Permissions:
+Permissions-Levels:
 * -1 - DEFAULT:use ulx permissions (will use 1 if no ulx is installed).
 *  0  - all players can create on everyone.
 *  1  - players can create only on their client.
