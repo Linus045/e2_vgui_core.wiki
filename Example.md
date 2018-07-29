@@ -69,7 +69,7 @@ if(chatClk()) {
 if(vguiClk()) {
     local ID = vguiClkPanelID()
     switch(ID) {
-        case 2, #
+        case 2,
             Main:setColor(randvec(0,255))
             Main:modify(array(vguiClkPlayer()))
         break
