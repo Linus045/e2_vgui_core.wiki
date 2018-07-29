@@ -6,12 +6,12 @@ if(first()) {
     runOnChat(1)
     #add all players to the default list
     vguiDefaultPlayers(players())
-
-    #create the frame
     Frame = dframe(1)
     Frame:setSize(150,150)
     Frame:center()
-    Frame:setVisible(0) #set it invisible on create
+    Frame:setVisible(0) #set invisible on create
+    Frame:setDeleteOnClose(0) # only hides the panel when the close button is pressed
+    Frame:makePopup()
     Frame:create()
 }
 if(chatClk()) {
@@ -21,5 +21,4 @@ if(chatClk()) {
         Frame:modify(array(lastSpoke())) #apply changes only to the player who executed the command
     }
 }
-
 ```
