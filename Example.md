@@ -24,7 +24,7 @@ if(chatClk()) {
 ```
 
 <br />
-A simple menu that shows to to interact with buttons.
+A simple menu that shows how to interact with buttons.
 
 ```
 @persist Main:dframe [Button Button2]:dbutton
