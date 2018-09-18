@@ -194,6 +194,8 @@ These functions can be used on any panel element.
 |xcb:clear()|-|Clears the menu.|
 |xcb:setText(S)|-|Sets the label of the colormixer.|
 |xcb:setSortItems(N)|-|Whether or not to sort the menu alphabetically.|
+|xcb:addChoices(R)|-|Adds the individual entries to the combobox. 'Name' and 'Data' will be the value and index of the entry.|
+|xcb:addChoices(T)|-|Adds the individual entries to the combobox. 'Name' and 'Data' will be the key and value of the entry.|
 
 
 
@@ -229,6 +231,9 @@ These functions can be used on any panel element.
 |xdv:addColumn(S,N)|-|Adds a column to the list at the given position.|
 |xdv:addLine(...)|-|Adds a new line to the list.|
 |xdv:setTextColor(V)|-|Sets the text color.|
+|xdv:clear()|-|Clears the list.|
+|xdv:removeLine(N)|Index|Removes a line from the list. (Note: Indices don't push down)|
+|xdv:sortByColumn(N,N)|ColumnIndex,Descending|Sorts the list by the selected column. Second parameter specifies whether in descending order or not|
 
 
 
@@ -264,6 +269,7 @@ These functions can be used on any panel element.
 |dpropertysheet(N,N)|Index,Parent Index|Creates a new dpropertysheet panel and sets it's parent|
 |dpropertysheet(N,XDF or XDP)|Index,Parent|Creates a new dpropertysheet panel and sets it's parent|
 |xdo:addSheet(S,XDP,S)|Label,Panel,Icon/Material|Adds a new tab.Icon names can be found here:<br /> http://wiki.garrysmod.com/page/Silkicons <br />Note: use \"icon16/<Icon-name>.png\" as material name for icons.<br /> e.g. \"icon16/accept.png\"|
+|xdo:closeTab(S)|Name|Closes the tab with the given name. Doesn't work if there is only one tab left.|
 
 <a name="DSlider"><h3>DSlider (xds)</h3></a>
 
