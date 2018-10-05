@@ -71,17 +71,23 @@ These functions can be used on any panel element.
 |:setColor(N,N,N,N)|Red,Green,Blue,Alpha|-|-|
 |:getColor(E)|Player|Returns the color of the panel|N|
 |:setVisible(N)|Visible|Hides/Shows the panel|-|
+|:setVisible(N,E)|Visible,Player|Hides/Shows the panel and automatically calls :modify internally (no need to call :modify() afterwards). Meant to be used when you wanna use chat commands to hide/show the panel on a single player|-|
 |:isVisible(E)|Player|Returns whether the panel is visible or not|N|
 |:dock(N)|Dock Enum|Sets the dock type of the panel (see `_DOCK_*` constants in E2)|-|
+|:dockMargin(N,N,N,N)|Left,Top,Right,Bottom|Sets the dock margin of the panel. The dock margin is the extra space that will be left around the edge when this element is docked inside its parent element|-|
+|:dockPadding(N,N,N,N)|Left,Top,Right,Bottom|Sets the dock padding of the panel. The dock padding is the extra space that will be left around the edge when child elements are docked inside this element|-|
 |:create()|-|Creates the panel|-|
+|:create(R)|-|Creates the panel for the players inside the array|-|
 |:modify()|-|Modifies the panel, can only be called if create() has already been called|-|
-|:modify(N)|-|Creates the panel and call modify() on child panels|-|
-|:addPlayer(E)|-|Adds the player to the panel's player list|-|
-|:removePlayer()|-|Removes the player from the panel's player list|-|
+|:modify(R)|-|Modifies the panel for the players inside the array, can only be called if create() has already been called|-|
 |:closePlayer(E)|-|Deletes the panel for the given player but keeps him in the panel's player list|-|
 |:closeAll()|-|Deletes the panel for every player but keeps them in the panel's player list|-|
+|:addPlayer(E)|-|Adds the player to the panel's player list|-|
+|:removePlayer(E)|-|Removes the player from the panel's player list|E|
 |:remove(E)|-|Removes the player from the panel's player list and closes the panel|-|
 |:removeAll()|-|Removes the panel for every player and clears the panel's player list|-|
+|:setPlayers(R)|Players|sets the panel's player list|-|
+|:getPlayers()|-|Returns the the panel's player list|R|
 
 
 
