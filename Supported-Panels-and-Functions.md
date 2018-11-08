@@ -141,7 +141,7 @@ These functions can be used on any panel element.
 |xdb:setTextColor(V4,V4,V4,V4)|normal,pressed, hover, disabled|Sets the colors of the button accordingly|
 |xdb:setText(S)|-|Sets the label of the button|
 |xdb:setCornerRadius(N)|-|Sets the corner rounding of the button|
-|xdb:setIcon(S)|-|The image file to use, relative to '/materials/'\nIcon names can be found here: http://wiki.garrysmod.com/page/Silkicons <br /> Note: use \"icon16/<Icon-name>.png\" as material name for icons.<br />e.g. \"icon16/accept.png\"|
+|xdb:setIcon(S)|-|The image file to use, relative to \"/materials/\" <br /> Icon names can be found here: http://wiki.garrysmod.com/page/Silkicons <br /> Note: use \"icon16/<Icon-name>.png\" as material name for icons.<br />e.g. \"icon16/accept.png\"|
 |xdb:setEnabled(N)|-|Enables/Disables the button|
 
 
