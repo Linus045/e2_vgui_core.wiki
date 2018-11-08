@@ -106,7 +106,7 @@ These functions can be used on any panel element.
 |xdf:showCloseButton(N)|-|Shows/Hides the close button of the frame|
 |xdf:setDeleteOnClose(N)|-|Hide the panel instead of deleting it when the close button is pressed|
 |xdf:center()|-|Positions the frame in the center of the screen |
-|xdf:setIcon(S)|-|The image file to use, relative to '/materials/'\nIcon names can be found here: http://wiki.garrysmod.com/page/Silkicons <br /> Note: use \"icon16/<Icon-name>.png\" as material name for icons.<br />e.g. \"icon16/accept.png\"|
+|xdf:setIcon(S)|-|The image file to use, relative to '/materials/'Icon names can be found here: http://wiki.garrysmod.com/page/Silkicons <br /> Note: use \"icon16/<Icon-name>.png\" as material name for icons.<br />e.g. \"icon16/accept.png\"|
 |xdf:enableMouseInput(N)|-|Enables/Disables the mouse input for the frame|
 |xdf:enableKeyboardInput(N)|-|Enables/Disables the keyboard input for the frame|
 
