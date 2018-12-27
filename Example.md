@@ -8,16 +8,16 @@ if(first()) {
     vguiDefaultPlayers(players())
     Frame = dframe(1)
     Frame:setSize(150,150)
-    Frame:center()
-    Frame:setVisible(0) #set invisible on create
-    Frame:setDeleteOnClose(0) # only hides the panel when the close button is pressed
-    Frame:makePopup()
-    Frame:create()
+    Frame:center() #puts the frame in the center of the screen
+    Frame:setVisible(0) #makes the panel invisible
+    Frame:setDeleteOnClose(0) # only hides the panel when the close button is pressed, not delete it
+    Frame:makePopup() #makes the panel move in the foreground
+    Frame:create() #creates the panel on the clients
 }
 if(chatClk()) {
     if(lastSaid()=="menu") {
-        local Visible = Frame:isVisible(lastSpoke()) #get the current visible status for the player
-        Frame:setVisible(!Visible) #inverse the status
+        local Visible = Frame:isVisible(lastSpoke()) #get the current visible status of the panel of a specific player
+        Frame:setVisible(!Visible) #inverse the status (makes it visible if it's invisible and visible if it's invisible)
         Frame:modify(array(lastSpoke())) #apply changes only to the player who executed the command
     }
 }
@@ -31,17 +31,18 @@ A simple menu that shows how to interact with buttons.
 
 
 if(first()) {
-    runOnChat(1) runOnVgui(1)
-    vguiDefaultPlayers(players())
+    runOnChat(1) 
+    runOnVgui(1) #use runOnVgui to execute the E2 when an interaction with the a vgui element happens
+    vguiDefaultPlayers(players()) #add all players to the default list
 
     Main = dframe(1)
     Main:setTitle("Menu")
     Main:setPos(60,300)
     Main:setColor(255,120,120)
-    Main:makePopup()
-    Main:setDeleteOnClose(0)
-    Main:enableKeyboardInput(0)
+    Main:setDeleteOnClose(0) #only hides the panel when closing it instead of deleting it
+    Main:enableKeyboardInput(0) #disables the keyboard input, you can still move but your mouse is locked on the panel
     Main:setVisible(0)
+    Main:makePopup()
     Main:create()
     
     
@@ -66,9 +67,11 @@ if(chatClk()) {
         Main:modify(array(lastSpoke()))
     }
 }
-if(vguiClk()) {
-    local ID = vguiClkPanelID()
-    switch(ID) {
+
+#this get's triggered when any player interacts with an vgui element (presses a button/clicking on a list/etc.)
+if(vguiClk()) { 
+    local ID = vguiClkPanelID() #this gets the ID of the interacted element
+    switch(ID) { #switch-case statement to differenciate from different elements
         case 2,
             Main:setColor(randvec(0,255))
             Main:modify(array(vguiClkPlayer()))
