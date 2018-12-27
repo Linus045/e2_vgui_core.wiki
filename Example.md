@@ -63,7 +63,7 @@ if(first()) {
 
 }
 if(chatClk()) {
-    if(lastSaid() == "open") {
+    if(lastSaid() == "menu") {
         Main:setVisible(!Main:isVisible(lastSpoke()))
         Main:modify(array(lastSpoke()))
     }
