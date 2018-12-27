@@ -40,9 +40,10 @@ if(first()) {
     Main:setPos(60,300)
     Main:setColor(255,120,120)
     Main:setDeleteOnClose(0) #only hides the panel when closing it instead of deleting it
-    Main:enableKeyboardInput(0) #disables the keyboard input, you can still move but your mouse is locked on the panel
     Main:setVisible(0)
     Main:makePopup()
+    Main:enableKeyboardInput(0) #disables the keyboard input, you can still move but your mouse is locked on the panel
+                                #needs to be called after :makePopup()
     Main:create()
     
     
