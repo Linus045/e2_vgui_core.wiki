@@ -15,5 +15,6 @@ Permissions-Levels:
 	(1)  - Players can create only on their client.
 	(2)  - Like DEFAULT, but admins and superadmins can use it on everyone regardless of buddy permissions
 	(3)  - Like DEFAULT, but superadmins can use it on everyone regardless of buddy permissions
+    (4)  - Always allow creation of panels by default, but clients can still block it in the utilities menu
 ```
 
