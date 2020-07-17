@@ -111,7 +111,7 @@ Dframe:modify()
 | Function | Description |
 |---|---|
 |xdt:setText(s)|Sets the text of the textentry.|
-|xdt:getText()|Returns the text of the textentry.|
+|xdt:getText(e)|Returns the text of the textentry.|
 |xdt:setPos(nn)|Sets the position.|
 |xdt:setPos(xv2)|Sets the position.|
 |xdt:getPos(e)|Returns the position.|
@@ -194,7 +194,7 @@ Dframe:modify()
 |xds:setMax(n)|Sets the maximum Value.|
 |xds:setDecimals(n)|Hides the close Slider.|
 |xds:setValue(n)|Set the curren Slider Value.|
-|xds:setDark()|Sets the Theme of the Slider to the dark Theme.|
+|xds:setDark(n)|Sets the Theme of the Slider to the dark Theme.|
 |xds:getColor(e)|Returns the color.|
 |xds:getColor4(e)|Returns the color.|
 |xds:getValue(e)|Gets the current slider value.|
@@ -539,7 +539,7 @@ Dframe:modify()
 |xdf:getSizable(e)|Returns if the frame is resizable.|
 |xdf:getShowCloseButton(e)|Returns if the close button is visible.|
 |xdf:getDeleteOnClose(e)|Returns if the frame gets removed on close.|
-|xdf:makePopup(n)|Makes the frame pop up after using DFrame:create(). See enableMouseInput() and enableKeyboardInput().|
+|xdf:makePopup()|Makes the frame pop up after using DFrame:create(). See enableMouseInput() and enableKeyboardInput().|
 |xdf:enableMouseInput(n)|Enables the mouse input after using DFrame:create().|
 |xdf:enableKeyboardInput(n)|Enables the keyboard input after using DFrame:create().|
 |xdf:setPos(nn)|Sets the position.|
@@ -797,8 +797,5 @@ These are E2 functions that are still missing a description.
 The functions get extracted automatically so some functions might be missing.
 | Function | File path |
 |---|---|
-|dtextentry:getText(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dtextentry.lua|
-|dslider:setDark(number dark)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dslider.lua|
 |dpropertysheet:addSheet(string name,xdp panel,string icon)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dpropertysheet.lua|
-|dframe:makePopup()|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dframe.lua|
 |test()|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\defaultdermafunctions.lua|
