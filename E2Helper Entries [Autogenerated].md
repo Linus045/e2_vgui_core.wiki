@@ -59,15 +59,6 @@ Dframe:modify()
 | Function | Description |
 |---|---|
 |:center(:xds:center|Centers the panel in the middle of the screen.|
-|:setText(:xds:setText|Sets the text of the Slider.|
-|:setMin(:xds:setMin|Sets the minimum Value|
-|:setMax(:xds:setMax|Sets the maximum Value.|
-|:getMin(:xds:getMin|Returns the minimum Value.|
-|:getMax(:xds:getMax|Returns the maximum Value.|
-|:setDecimals(:xds:setDecimals|Hides the close Slider.|
-|:setValue(:xds:setValue|Set the curren Slider Value.|
-|:getValue(:xds:getValue|Gets the curren Slider Value.|
-|:setDark(:xds:setDark|Sets the Theme of the Slider to the dark Theme.|
 
 
 <a name="General Functions"><h3>General Functions</h3></a>
@@ -96,7 +87,7 @@ Dframe:modify()
 |dpanel(n)|Index inits a new DPanel.|
 |dpanel(nn)|Index, Parent Id inits a new DPanel.|
 |dmodelpanel(n)|Index inits a new DModelPanel.|
-|dmodelpanel(nn)|Creates a Dframe element with parent id. Use xdf:create() to create the Panel.|
+|dmodelpanel(nn)|Creates a DModelPanel element with parent id. Use xdk:create() to create the DModelPanel.|
 |dlistview(n)|Index inits a new Listview.|
 |dlistview(nn)|Index, Parent Id inits a new Listview.|
 |dlabel(n)|Index inits a new Label.|
@@ -195,6 +186,15 @@ Dframe:modify()
 |xds:modify()|Modifies the Panel on all players of the player's list. Does not create the Panel again if it got removed!.|
 |xds:closePlayer(e)|Closes the Panel on the specified player.|
 |xds:closeAll()|Closes the Panel on all players of player's list|
+|xds:setText(s)|Sets the text of the Slider.|
+|xds:setMin(n)|Sets the minimum Value|
+|xds:setMax(n)|Sets the maximum Value.|
+|xds:getMin()|Returns the minimum Value.|
+|xds:getMax()|Returns the maximum Value.|
+|xds:setDecimals(n)|Hides the close Slider.|
+|xds:setValue(n)|Set the curren Slider Value.|
+|xds:getValue()|Gets the curren Slider Value.|
+|xds:setDark()|Sets the Theme of the Slider to the dark Theme.|
 
 
 <a name="dpropertysheet"><h3>dpropertysheet(xdo)</h3></a>
@@ -283,71 +283,44 @@ Dframe:modify()
 |xdb:getText()|Returns the label of the Button.|
 
 
-<a name="dframe"><h3>dframe(xdf)</h3></a>
+<a name="dmodelpanel"><h3>dmodelpanel(xdk)</h3></a>
 
 | Function | Description |
 |---|---|
-|xdf:setPos(nn)|Sets the position of the Panel.|
-|xdf:setPos(xv2)|Sets the position of the Panel.|
-|xdf:center()|Sets the position of the Panel in the center of the screen.|
-|xdf:setSize(nn)|Sets the size of the Panel.|
-|xdf:setSize(xv2)|Sets the size of the Panel.|
-|xdf:getSize()|Sets the size of the Panel.|
-|xdf:setColor(v)|Sets the color of the Panel.|
-|xdf:setColor(vn)|Sets the color of the Panel.|
-|xdf:setColor(nnn)|Sets the color of the Panel.|
-|xdf:setColor(nnnn)|Sets the color of the Panel.|
-|xdf:getColor()|Returns the color of the Panel.|
-|xdf:getColor4()|Returns the color of the Panel.|
-|xdf:setVisible(n)|Makes the Panel invisible or visible. For all players on the Panel's players list.|
-|xdf:isVisible()|Returns wheather the Panel is visible or not.|
-|xdf:addPlayer(e)|Adds a player to the Panel's player list. these players gonne see the Panel|
-|xdf:removePlayer(e)|Removes a player from the Panel's player list.|
-|xdf:create()|Creates the Panel on all players of the players's list|
-|xdf:modify()|Modifies the Panel on all players of the player's list. Does not create the Panel again if it got removed!.|
-|xdf:closePlayer(e)|Closes the Panel on the specified player.|
-|xdf:closeAll()|Closes the Panel on all players of player's list|
-|xdf:setModel(s)|Set the model of the DModelPanel.|
-|xdf:getModel()|Returns the model of the DModelPanel|
-|xdf:autoAdjust()|Tries to adjust the cam position and directon automatically. Can only be called before the panel gets created (with create()), it has no impact if called after creation.|
-|xdf:setRotateModel(n)|Rotates the model slowly.|
-|xdf:setAmbientLight(v)|Sets the ambient light color.|
-|xdf:setAmbientLight(nnn)|Sets the ambient light color.|
-|xdf:setAnimated(n)|Enables the animation for the model. (e.g. player model will walk)|
-|xdf:setDirectionalLight(nv)|Creates a directional light and sets the color and direction. Use _BOX_* constants to set the direction.|
-|xdf:setPos(nn)|Sets the position of the Panel.|
-|xdf:setPos(xv2)|Sets the position of the Panel.|
-|xdf:center()|Sets the position of the Panel in the center of the screen.|
-|xdf:setSize(nn)|Sets the size of the Panel.|
-|xdf:setSize(xv2)|Sets the size of the Panel.|
-|xdf:getSize()|Sets the size of the Panel.|
-|xdf:setColor(v)|Sets the color of the Panel.|
-|xdf:setColor(vn)|Sets the color of the Panel.|
-|xdf:setColor(nnn)|Sets the color of the Panel.|
-|xdf:setColor(nnnn)|Sets the color of the Panel.|
-|xdf:getColor()|Returns the color of the Panel.|
-|xdf:getColor4()|Returns the color of the Panel.|
-|xdf:setVisible(n)|Makes the Panel invisible or visible. For all players on the Panel's players list.|
-|xdf:setBackgroundBlur(n)|Blurs background behind the frame.|
-|xdf:setIcon(s)|The image file to use, relative to '/materials/' Icon names can be found here: http://wiki.garrysmod.com/page/Silkicons  Note: use \"icon16/<Icon-name>.png\" as material name for icons. E.g. \"icon16/accept.png\"|
-|xdf:isVisible()|Returns wheather the Panel is visible or not.|
-|xdf:addPlayer(e)|Adds a player to the Panel's player list. these players gonne see the Panel|
-|xdf:removePlayer(e)|Removes a player from the Panel's player list.|
-|xdf:create()|Creates the Panel on all players of the players's list|
-|xdf:modify()|Modifies the Panel on all players of the player's list. Does not create the Panel again if it got removed!.|
-|xdf:closePlayer(e)|Closes the Panel on the specified player.|
-|xdf:closeAll()|Closes the Panel on all players of player's list|
-|xdf:setTitle(s)|Set the title of the DFrame.|
-|xdf:getTitle()|Returns the title of the DFrame|
-|xdf:setSizable(n)|Makes the DFrame resizable.|
-|xdf:isSizable()|Returns if the DFrame is resizable.|
-|xdf:showCloseButton(n)|Shows or hides the close button.|
-|xdf:isShowCloseButton()|Returns if the close button is visible.|
-|xdf:makePopup(n)|Makes the DFrame pop up after using <DFrame>:create(). See enableMouseInput() and enableKeyboardInput().|
-|xdf:enableMouseInput(n)|Enables the mouse input after using <DFrame>:create().|
-|xdf:enableKeyboardInput(n)|Enables the keyboard input after using <DFrame>:create().|
-|xdf:setDeleteOnClose(n)|Removes the Dframe when the close button is pressed or simply hides it (SetVisible(0)).|
-|xdf:getDeleteOnClose()|Returns if the Dframe gets removed on close.|
+|xdk:setPos(nn)|Sets the position of the DModelPanel.|
+|xdk:setPos(xv2)|Sets the position of the DModelPanel.|
+|xdk:setSize(nn)|Sets the size of the Panel.|
+|xdk:setSize(xv2)|Sets the size of the Panel.|
+|xdk:getSize()|Sets the size of the Panel.|
+|xdk:setColor(v)|Sets the color of the Panel.|
+|xdk:setColor(vn)|Sets the color of the Panel.|
+|xdk:setColor(nnn)|Sets the color of the Panel.|
+|xdk:setColor(nnnn)|Sets the color of the Panel.|
+|xdk:getColor()|Returns the color of the Panel.|
+|xdk:getColor4()|Returns the color of the Panel.|
+|xdk:setVisible(n)|Makes the Panel invisible or visible. For all players on the Panel's players list.|
+|xdk:isVisible()|Returns wheather the Panel is visible or not.|
+|xdk:addPlayer(e)|Adds a player to the Panel's player list. these players gonne see the Panel|
+|xdk:removePlayer(e)|Removes a player from the Panel's player list.|
+|xdk:create()|Creates the Panel on all players of the players's list|
+|xdk:modify()|Modifies the Panel on all players of the player's list. Does not create the Panel again if it got removed!.|
+|xdk:closePlayer(e)|Closes the Panel on the specified player.|
+|xdk:closeAll()|Closes the Panel on all players of player's list|
+|xdk:setModel(s)|Sets the model.|
+|xdk:setFOV(s)|Sets the FOV.|
+|xdk:getModel()|Returns the model of the DModelPanel|
+|xdk:setFOV(s)|Sets the FOV.|
+|xdk:setCamPos(v)|Sets the position of the camera.|
+|xdk:setLookAt(v)|Makes the panel's camera face the given position.|
+|xdk:setLookAng(v)|Sets the angles of the camera.|
+|xdk:autoAdjust()|Tries to adjust the cam position and directon automatically. Can only be called before the panel gets created (with create()), it has no impact if called after creation.|
+|xdk:setRotateModel(n)|Rotates the model slowly.|
+|xdk:setAmbientLight(v)|Sets the ambient light color.|
+|xdk:setAmbientLight(nnn)|Sets the ambient light color.|
+|xdk:setAnimated(n)|Enables the animation for the model. (e.g. player model will walk)|
+|xdk:setDirectionalLight(nv)|Creates a directional light and sets the color and direction. Use _BOX_* constants to set the direction.|
+|xdk:setDrawOutlinedRect(v)|Draws an outlined rectangle around the model panel.|
+|xdk:setDrawOutlinedRect(xv4)|Draws an outlined rectangle around the model panel.|
 
 
 <a name="dlistview"><h3>dlistview(xdv)</h3></a>
@@ -448,6 +421,45 @@ Dframe:modify()
 |xib:setStretchToFit(n)|Sets whether the image inside the DImageButton should be stretched to fill the entire size of the button, without preserving aspect ratio.|
 |xib:setText(s)|Sets the label of the ImageButton.|
 |xib:getText()|Returns the label of the ImageButton.|
+
+
+<a name="dframe"><h3>dframe(xdf)</h3></a>
+
+| Function | Description |
+|---|---|
+|xdf:setPos(nn)|Sets the position of the Panel.|
+|xdf:setPos(xv2)|Sets the position of the Panel.|
+|xdf:center()|Sets the position of the Panel in the center of the screen.|
+|xdf:setSize(nn)|Sets the size of the Panel.|
+|xdf:setSize(xv2)|Sets the size of the Panel.|
+|xdf:getSize()|Sets the size of the Panel.|
+|xdf:setColor(v)|Sets the color of the Panel.|
+|xdf:setColor(vn)|Sets the color of the Panel.|
+|xdf:setColor(nnn)|Sets the color of the Panel.|
+|xdf:setColor(nnnn)|Sets the color of the Panel.|
+|xdf:getColor()|Returns the color of the Panel.|
+|xdf:getColor4()|Returns the color of the Panel.|
+|xdf:setVisible(n)|Makes the Panel invisible or visible. For all players on the Panel's players list.|
+|xdf:setBackgroundBlur(n)|Blurs background behind the frame.|
+|xdf:setIcon(s)|The image file to use, relative to '/materials/' Icon names can be found here: http://wiki.garrysmod.com/page/Silkicons  Note: use \"icon16/<Icon-name>.png\" as material name for icons. E.g. \"icon16/accept.png\"|
+|xdf:isVisible()|Returns wheather the Panel is visible or not.|
+|xdf:addPlayer(e)|Adds a player to the Panel's player list. these players gonne see the Panel|
+|xdf:removePlayer(e)|Removes a player from the Panel's player list.|
+|xdf:create()|Creates the Panel on all players of the players's list|
+|xdf:modify()|Modifies the Panel on all players of the player's list. Does not create the Panel again if it got removed!.|
+|xdf:closePlayer(e)|Closes the Panel on the specified player.|
+|xdf:closeAll()|Closes the Panel on all players of player's list|
+|xdf:setTitle(s)|Set the title of the DFrame.|
+|xdf:getTitle()|Returns the title of the DFrame|
+|xdf:setSizable(n)|Makes the DFrame resizable.|
+|xdf:isSizable()|Returns if the DFrame is resizable.|
+|xdf:showCloseButton(n)|Shows or hides the close button.|
+|xdf:isShowCloseButton()|Returns if the close button is visible.|
+|xdf:makePopup(n)|Makes the DFrame pop up after using <DFrame>:create(). See enableMouseInput() and enableKeyboardInput().|
+|xdf:enableMouseInput(n)|Enables the mouse input after using <DFrame>:create().|
+|xdf:enableKeyboardInput(n)|Enables the keyboard input after using <DFrame>:create().|
+|xdf:setDeleteOnClose(n)|Removes the Dframe when the close button is pressed or simply hides it (SetVisible(0)).|
+|xdf:getDeleteOnClose()|Returns if the Dframe gets removed on close.|
 
 
 <a name="dcombobox"><h3>dcombobox(xcb)</h3></a>
@@ -551,11 +563,6 @@ The functions get extracted automatically so some functions might be missing.
 | Function | File path |
 |---|---|
 |dtextentry:getText(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dtextentry.lua|
-|dslider:setText(string text)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dslider.lua|
-|dslider:setMin(number min)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dslider.lua|
-|dslider:setMax(number max)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dslider.lua|
-|dslider:setDecimals(number decimals)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dslider.lua|
-|dslider:setValue(number value)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dslider.lua|
 |dslider:setDark(number dark)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dslider.lua|
 |dslider:getColor(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dslider.lua|
 |dslider:getColor4(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dslider.lua|
@@ -570,24 +577,6 @@ The functions get extracted automatically so some functions might be missing.
 |dpanel:center()|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dpanel.lua|
 |dpanel:getColor(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dpanel.lua|
 |dpanel:getColor4(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dpanel.lua|
-|dmodelpanel:setColor(vector col)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:setColor(vector col,number alpha)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:setColor(vector4 col)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:setColor(number red,number green,number blue)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:setColor(number red,number green,number blue,number alpha)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:setModel(string model)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:setFOV(number fov)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:setCamPos(vector position)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:setLookAt(vector position)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:setLookAng(angle rotation)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:autoAdjust()|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:setRotateModel(number rotate)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:setAmbientLight(vector color)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:setAmbientLight(number red,number green, number blue)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:setAnimated(number animated)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:setDirectionalLight(number direction,vector color)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:setDrawOutlinedRect(vector color)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:setDrawOutlinedRect(vector4 color)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
 |dmodelpanel:getColor(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
 |dmodelpanel:getColor4(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
 |dmodelpanel:getModel(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
