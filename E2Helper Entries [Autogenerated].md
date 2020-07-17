@@ -58,7 +58,6 @@ Dframe:modify()
 
 | Function | Description |
 |---|---|
-|:center(:xds:center|Centers the panel in the middle of the screen.|
 
 
 <a name="General Functions"><h3>General Functions</h3></a>
@@ -168,6 +167,7 @@ Dframe:modify()
 |xds:setPos(nn)|Sets the position of the Panel.|
 |xds:setPos(xv2)|Sets the position of the Panel.|
 |xds:getPos()|Sets the position of the Panel.|
+|xds:center()|Centers the panel in the middle of the screen.|
 |xds:setSize(nn)|Sets the size of the Panel.|
 |xds:setSize(xv2)|Sets the size of the Panel.|
 |xds:getSize()|Returns the size of the Panel.|
