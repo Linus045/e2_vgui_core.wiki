@@ -64,251 +64,267 @@ Dframe:modify()
 
 | Function | Description |
 |---|---|
-|runOnVgui(n)|When activated, the E2 will run when a player interacts with the GUI. For example when a button is pressed. See wiki: https://github.com/Linus045/e2_vgui_core/wiki for more information.|
-|vguiClk()|Returns 1 if the chip is being executed because of an gui event. Returns 0 otherwise. See runOnVgui. See wiki: https://github.com/Linus045/e2_vgui_core/wiki for more information.|
-|vguiClk(e)|Returns 1 if the chip is being executed because of an gui event by the player E. Returns 0 otherwise. See runOnVgui. See wiki: https://github.com/Linus045/e2_vgui_core/wiki for more information.|
-|vguiClkPanelID()|Returns the ID of the gui element that triggered the chip's execution. See runOnVgui. See wiki: https://github.com/Linus045/e2_vgui_core/wiki for more information.|
-|vguiClkPlayer()|Returns the Player that interacted with the gui and therefore caused the chip's execution. See runOnVgui. See wiki: https://github.com/Linus045/e2_vgui_core/wiki for more information.|
-|vguiClkValues()|Returns information about the gui event. For example if a colorpicker changed it's color, this will return the selected color values. See runOnVgui. See wiki: https://github.com/Linus045/e2_vgui_core/wiki for more information.|
-|vguiClkValuesTable()|See vguiClkValues. This returns the same data but formatted as a table for easier reading. See wiki: https://github.com/Linus045/e2_vgui_core/wiki for more information.|
-|vguiCloseAll()|Removes all panels created by this E2 on all players. See wiki: https://github.com/Linus045/e2_vgui_core/wiki for more information.|
-|vguiCloseOnPlayer(e)|Removes all panels created by this E2 for a given player E. See wiki: https://github.com/Linus045/e2_vgui_core/wiki for more information.|
-|vguiDefaultPlayers(r)|Defines the default player list that gets used when creating a panel. See :addPlayer and removePlayer for more info See wiki: https://github.com/Linus045/e2_vgui_core/wiki for more information.|
-|vguiCanSend()|Returns 1 if the vgui element can be created or modified with create()/modify(). Returns 0 otherwise. See wiki: https://github.com/Linus045/e2_vgui_core/wiki for more information.|
-|dtextentry(n)|Index inits a new Textentry.|
-|dtextentry(nn)|Index, Parent Id inits a new Textentry.|
-|dspawnicon(n)|Index inits a new SpawnIcon.|
-|dspawnicon(nn)|Index, Parent Id inits a new SpawnIcon.|
-|dslider(n)|Index inits a new Slider.|
-|dslider(nn)|Index, Parent Id inits a new Slider.|
-|dpropertysheet(n)|Index inits a new Propertysheet|
-|dpropertysheet(nn)|Index, Parent Id inits a new Propertysheet.|
-|dpanel(n)|Index inits a new DPanel.|
-|dpanel(nn)|Index, Parent Id inits a new DPanel.|
-|dmodelpanel(n)|Index inits a new DModelPanel.|
-|dmodelpanel(nn)|Creates a DModelPanel element with parent id. Use xdk:create() to create the DModelPanel.|
-|dlistview(n)|Index inits a new Listview.|
-|dlistview(nn)|Index, Parent Id inits a new Listview.|
-|dlabel(n)|Index inits a new Label.|
-|dlabel(nn)|Index, Parent Id inits a new Label.|
-|dimagebutton(n)|Index inits a new ImageButton.|
-|dimagebutton(nn)|Index, Parent Id inits a new ImageButton.|
-|dframe(n)|Index inits a new DFrame.|
-|dframe(nn)|Creates a Dframe element with parent id. Use xdf:create() to create the Panel.|
-|dcombobox(n)|Index inits a new Combobox.|
-|dcombobox(nn)|Index, Parent Id inits a new Combobox.|
-|dcolormixer(n)|Index inits a new Colormixer.|
-|dcolormixer(nn)|Index, Parent Id inits a new Colormixer.|
-|dcheckboxlabel(n)|Index inits a new Checkboxlabel.|
-|dcheckboxlabel(nn)|Index, Parent Id inits a new Checkboxlabel.|
-|dcheckbox(n)|Index inits a new Checkbox.|
-|dcheckbox(nn)|Index, Parent Id inits a new Checkbox.|
-|dbutton(n)|Index inits a new Button.|
-|dbutton(nn)|Index, Parent Id inits a new Button.|
+|runOnVgui(n)|When activated, the E2 will run when a player interacts with the GUI. For example when a button is pressed.|
+|vguiClk()|Returns 1 if the chip is being executed because of an gui event. Returns 0 otherwise. See runOnVgui().|
+|vguiClk(e)|Returns 1 if the chip is being executed because of an gui event by the player E. Returns 0 otherwise. See runOnVgui().|
+|vguiClkPanelID()|Returns the ID of the gui element that triggered the chip's execution. See runOnVgui().|
+|vguiClkPlayer()|Returns the Player that interacted with the gui. See runOnVgui().|
+|vguiClkValues()|Returns information about the gui event. For example if a colorpicker changed it's color, this will return the selected color values. See runOnVgui().|
+|vguiClkValuesTable()|See vguiClkValues. This returns the same data but formatted as a table for easier reading.|
+|vguiCloseAll()|Removes all panels created by this E2 on all players.|
+|vguiCloseOnPlayer(e)|Removes all panels created by this E2 for a given player E.|
+|vguiDefaultPlayers(r)|Defines the default player list that gets used when creating a panel. See addPlayer() and removePlayer() for more info|
+|vguiCanSend()|Returns 1 if the vgui element can be created or modified with create()/modify(). Returns 0 otherwise.|
+|dtextentry(n)|Creates a new textentry with the given index.|
+|dtextentry(nn)|Creates a new textentry with the given index and parents it to the given panel. Can also be a DFrame or DPanel instance.|
+|dspawnicon(n)|Creates a new spawnicon with the given index.|
+|dspawnicon(nn)|Creates a new spawnicon with the given index and parents it to the given panel. Can also be a DFrame or DPanel instance.|
+|dslider(n)|Creates a new slider with the given index.|
+|dslider(nn)|Creates a new slider with the given index and parents it to the given panel. Can also be a DFrame or DPanel instance.|
+|dpropertysheet(n)|Creates a new propertysheet with the given index and parents it to the given panel. Can also be a DFrame or DPanel instance.|
+|dpropertysheet(nn)|Creates a new propertysheet with the given index and parents it to the given panel. Can also be a DFrame or DPanel instance.|
+|dpanel(n)|Creates a new panel with the given index.|
+|dpanel(nn)|Creates a new panel with the given index and parents it to the given panel. Can also be a DFrame or DPanel instance.|
+|dmodelpanel(n)|Creates a new modelpanel with the given index.|
+|dmodelpanel(nn)|Creates a new modelpanel with the given index and parents it to the given panel. Can also be a DFrame or DPanel instance.|
+|dlistview(n)|Creates a new listview with the given index.|
+|dlistview(nn)|Creates a new listview with the given index and parents it to the given panel. Can also be a DFrame or DPanel instance.|
+|dlabel(n)|Creates a new label with the given index.|
+|dlabel(nn)|Creates a new label with the given index and parents it to the given panel. Can also be a DFrame or DPanel instance.|
+|dimagebutton(n)|Creates a new imagebutton with the given index.|
+|dimagebutton(nn)|Creates a new imagebutton with the given index and parents it to the given panel. Can also be a DFrame or DPanel instance.|
+|dframe(n)|Creates a new frame with the given index.|
+|dcombobox(n)|Creates a new combobox with the given index.|
+|dcombobox(nn)|Creates a new combobox with the given index and parents it to the given panel. Can also be a DFrame or DPanel instance.|
+|dcolormixer(n)|Creates a new colormixer with the given index.|
+|dcolormixer(nn)|Creates a new colormixer with the given index and parents it to the given panel. Can also be a DFrame or DPanel instance.|
+|dcheckboxlabel(n)|Creates a new labeled checkbox with the given index.|
+|dcheckboxlabel(nn)|Creates a new labeled checkbox with the given index and parents it to the given panel. Can also be a DFrame or DPanel instance.|
+|dcheckbox(n)|Creates a new checkbox with the given index.|
+|dcheckbox(nn)|Creates a new checkbox with the given index and parents it to the given panel. Can also be a DFrame or DPanel instance.|
+|dbutton(n)|Creates a new button with the given index.|
+|dbutton(nn)|Creates a new button with the given index and parents it to the given panel. Can also be a DFrame or DPanel instance.|
 
 
 <a name="dtextentry"><h3>dtextentry(xdt)</h3></a>
 
 | Function | Description |
 |---|---|
-|xdt:setPos(nn)|Sets the position of the panel.|
-|xdt:setPos(xv2)|Sets the position of the panel.|
-|xdt:getPos()|Sets the position of the panel.|
-|xdt:setSize(nn)|Sets the size of the panel.|
-|xdt:setSize(xv2)|Sets the size of the panel.|
-|xdt:getSize()|Returns the size of the panel. May differ from the actual size on the client if its resizable.|
-|xdt:setColor(v)|Sets the color of the panel.|
-|xdt:setColor(vn)|Sets the color of the panel.|
-|xdt:setColor(xv4)|Sets the color of the panel.|
-|xdt:setColor(nnn)|Sets the color of the panel.|
-|xdt:setColor(nnnn)|Sets the color of the panel.|
-|xdt:getColor()|Returns the color of the panel.|
-|xdt:getColor4()|Returns the color of the panel.|
-|xdt:setVisible(n)|Makes the panel invisible or visible.|
-|xdt:isVisible()|Returns wheather the panel is visible or not.|
-|xdt:addPlayer(e)|Adds a player to the panel's player list. these players gonne see the panel|
-|xdt:removePlayer(e)|Removes a player from the panel's player list.|
-|xdt:create()|Creates the panel on all players of the players's list|
-|xdt:modify()|Modifies the panel on all players of the player's list. Does not create the panel again if it got removed!.|
-|xdt:closePlayer(e)|Closes the panel on the specified player.|
-|xdt:closeAll()|Closes the panel on all players of player's list|
-|xdt:setText(s)|Sets the text of the Textentry.|
-|xdt:getText()|Returns the text of the Textentry.|
+|xdt:setText(s)|Sets the text of the textentry.|
+|xdt:getText()|Returns the text of the textentry.|
+|xdt:setPos(nn)|Sets the position.|
+|xdt:setPos(xv2)|Sets the position.|
+|xdt:getPos(e)|Returns the position.|
+|xdt:setSize(nn)|Sets the size.|
+|xdt:setSize(xv2)|Sets the size.|
+|xdt:getSize(e)|Returns the size.|
+|xdt:setWidth(n)|Sets only the width.|
+|xdt:getWidth(e)|Returns the width.|
+|xdt:setHeight(n)|Sets only the height.|
+|xdt:getHeight(e)|Returns the height.|
+|xdt:setVisible(n)|Sets whether or not the the element is visible.|
+|xdt:setVisible(ne)|Sets whether or not the the element is visible only for the provided player. This function automatically calls modify internally.|
+|xdt:isVisible(e)|Returns whether or not the the element is visible.|
+|xdt:dock(n)|Sets the docking mode. See _DOCK_* constants.|
+|xdt:dockMargin(nnnn)|Sets the margin when docked.|
+|xdt:dockPadding(nnnn)|Sets the padding when docked.|
+|xdt:create()|Creates the element for every player in the player list.|
+|xdt:create(r)|Creates the element for every player in the provided list|
+|xdt:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
+|xdt:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdt:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
+|xdt:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
+|xdt:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
+|xdt:removePlayer(e)|Removes a player from the elements's player list.|
+|xdt:remove(e)|Removes this element only on the specified player and also removes the player from the element's player list. (e.g. calling create() again won't target this player anymore)|
+|xdt:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
+|xdt:getPlayers()|Retrieve the current player list of this element.|
+|xdt:setPlayers(r)|Sets the player list for this element.|
 
 
 <a name="dspawnicon"><h3>dspawnicon(xdi)</h3></a>
 
 | Function | Description |
 |---|---|
-|xdi:setPos(nn)|Sets the position of the Panel.|
-|xdi:setPos(xv2)|Sets the position of the Panel.|
-|xdi:getPos()|Sets the position of the Panel.|
-|xdi:setSize(nn)|Sets the size of the Panel.|
-|xdi:setSize(xv2)|Sets the size of the Panel.|
-|xdi:getSize()|Returns the size of the Panel.|
-|xdi:setVisible(n)|Makes the Panel invisible or visible.|
-|xdi:isVisible()|Returns wheather the Panel is visible or not.|
-|xdi:addPlayer(e)|Adds a player to the Panel's player list. these players gonne see the Panel|
-|xdi:removePlayer(e)|Removes a player from the Panel's player list.|
-|xdi:create()|Creates the Panel on all players of the players's list|
-|xdi:modify()|Modifies created Panels on all players of player's list. Does not create the Panel again if it got removed!.|
-|xdi:closePlayer(e)|Closes the Panel on the specified player.|
-|xdi:closeAll()|Closes the Panel on all players of player's list|
-|xdi:setModel(s)|Sets the model of the SpawnIcon|
-|xdi:getModel(e)|Returns the model of the SpawnIcon.|
 |xdi:setEnabled(n)|Enables/disables the SpawnIcon.|
+|xdi:setModel(s)|Sets the model of the SpawnIcon|
 |xdi:getEnabled(e)|Returns if the SpawnIcon is disabled or not.|
+|xdi:getModel(e)|Returns the model of the SpawnIcon.|
+|xdi:setPos(nn)|Sets the position.|
+|xdi:setPos(xv2)|Sets the position.|
+|xdi:getPos(e)|Returns the position.|
+|xdi:setSize(nn)|Sets the size.|
+|xdi:setSize(xv2)|Sets the size.|
+|xdi:getSize(e)|Returns the size.|
+|xdi:setWidth(n)|Sets only the width.|
+|xdi:getWidth(e)|Returns the width.|
+|xdi:setHeight(n)|Sets only the height.|
+|xdi:getHeight(e)|Returns the height.|
+|xdi:setVisible(n)|Sets whether or not the the element is visible.|
+|xdi:setVisible(ne)|Sets whether or not the the element is visible only for the provided player. This function automatically calls modify internally.|
+|xdi:isVisible(e)|Returns whether or not the the element is visible.|
+|xdi:dock(n)|Sets the docking mode. See _DOCK_* constants.|
+|xdi:dockMargin(nnnn)|Sets the margin when docked.|
+|xdi:dockPadding(nnnn)|Sets the padding when docked.|
+|xdi:create()|Creates the element for every player in the player list.|
+|xdi:create(r)|Creates the element for every player in the provided list|
+|xdi:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
+|xdi:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdi:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
+|xdi:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
+|xdi:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
+|xdi:removePlayer(e)|Removes a player from the elements's player list.|
+|xdi:remove(e)|Removes this element only on the specified player and also removes the player from the element's player list. (e.g. calling create() again won't target this player anymore)|
+|xdi:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
+|xdi:getPlayers()|Retrieve the current player list of this element.|
+|xdi:setPlayers(r)|Sets the player list for this element.|
 
 
 <a name="dslider"><h3>dslider(xds)</h3></a>
 
 | Function | Description |
 |---|---|
-|xds:setPos(nn)|Sets the position of the Panel.|
-|xds:setPos(xv2)|Sets the position of the Panel.|
-|xds:getPos()|Sets the position of the Panel.|
-|xds:center()|Centers the panel in the middle of the screen.|
-|xds:setSize(nn)|Sets the size of the Panel.|
-|xds:setSize(xv2)|Sets the size of the Panel.|
-|xds:getSize()|Returns the size of the Panel.|
-|xds:setColor(v)|Sets the color of the Panel.|
-|xds:setColor(vn)|Sets the color of the Panel.|
-|xds:setColor(xv4)|Sets the color of the Panel.|
-|xds:setColor(nnn)|Sets the color of the Panel.|
-|xds:setColor(nnnn)|Sets the color of the Panel.|
-|xds:getColor()|Returns the color of the Panel.|
-|xds:getColor4()|Returns the color of the Panel.|
-|xds:setVisible(n)|Makes the panel invisible or visible.|
-|xds:isVisible()|Returns wheather the panel is visible or not.|
-|xds:addPlayer(e)|Adds a player to the Panel's player list. these players gonne see the Panel|
-|xds:removePlayer(e)|Removes a player from the Panel's player list.|
-|xds:create()|Creates the Panel on all players of the players's list|
-|xds:modify()|Modifies the Panel on all players of the player's list. Does not create the Panel again if it got removed!.|
-|xds:closePlayer(e)|Closes the Panel on the specified player.|
-|xds:closeAll()|Closes the Panel on all players of player's list|
+|xds:setColor(v)|Sets the color.|
+|xds:setColor(vn)|Sets the color.|
+|xds:setColor(xv4)|Sets the color.|
+|xds:setColor(nnn)|Sets the color.|
+|xds:setColor(nnnn)|Sets the color.|
 |xds:setText(s)|Sets the text of the Slider.|
 |xds:setMin(n)|Sets the minimum Value|
 |xds:setMax(n)|Sets the maximum Value.|
-|xds:getMin()|Returns the minimum Value.|
-|xds:getMax()|Returns the maximum Value.|
 |xds:setDecimals(n)|Hides the close Slider.|
 |xds:setValue(n)|Set the curren Slider Value.|
-|xds:getValue()|Gets the curren Slider Value.|
 |xds:setDark()|Sets the Theme of the Slider to the dark Theme.|
+|xds:getColor(e)|Returns the color.|
+|xds:getColor4(e)|Returns the color.|
+|xds:getValue(e)|Gets the current slider value.|
+|xds:getMin(e)|Returns the minimum value.|
+|xds:getMax(e)|Returns the maximum value.|
+|xds:setPos(nn)|Sets the position.|
+|xds:setPos(xv2)|Sets the position.|
+|xds:getPos(e)|Returns the position.|
+|xds:setSize(nn)|Sets the size.|
+|xds:setSize(xv2)|Sets the size.|
+|xds:getSize(e)|Returns the size.|
+|xds:setWidth(n)|Sets only the width.|
+|xds:getWidth(e)|Returns the width.|
+|xds:setHeight(n)|Sets only the height.|
+|xds:getHeight(e)|Returns the height.|
+|xds:setVisible(n)|Sets whether or not the the element is visible.|
+|xds:setVisible(ne)|Sets whether or not the the element is visible only for the provided player. This function automatically calls modify internally.|
+|xds:isVisible(e)|Returns whether or not the the element is visible.|
+|xds:dock(n)|Sets the docking mode. See _DOCK_* constants.|
+|xds:dockMargin(nnnn)|Sets the margin when docked.|
+|xds:dockPadding(nnnn)|Sets the padding when docked.|
+|xds:create()|Creates the element for every player in the player list.|
+|xds:create(r)|Creates the element for every player in the provided list|
+|xds:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
+|xds:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xds:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
+|xds:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
+|xds:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
+|xds:removePlayer(e)|Removes a player from the elements's player list.|
+|xds:remove(e)|Removes this element only on the specified player and also removes the player from the element's player list. (e.g. calling create() again won't target this player anymore)|
+|xds:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
+|xds:getPlayers()|Retrieve the current player list of this element.|
+|xds:setPlayers(r)|Sets the player list for this element.|
 
 
 <a name="dpropertysheet"><h3>dpropertysheet(xdo)</h3></a>
 
 | Function | Description |
 |---|---|
-|xdo:setPos(nn)|Sets the position of the Panel.|
-|xdo:setPos(xv2)|Sets the position of the Panel.|
-|xdo:getPos()|Sets the position of the Panel.|
-|xdo:setSize(nn)|Sets the size of the Panel.|
-|xdo:setSize(xv2)|Sets the size of the Panel.|
-|xdo:getSize()|Returns the size of the Panel.|
 |xdo:setColor(v)|Sets the color of the panel.|
 |xdo:setColor(vn)|Sets the color of the panel.|
 |xdo:setColor(xv4)|Sets the color of the panel.|
 |xdo:setColor(nnn)|Sets the color of the panel.|
 |xdo:setColor(nnnn)|Sets the color of the panel.|
-|xdo:getColor()|Returns the color of the panel.|
-|xdo:getColor4()|Returns the color of the panel.|
-|xdo:setVisible(n)|Makes the Panel invisible or visible.|
-|xdo:isVisible()|Returns wheather the Panel is visible or not.|
-|xdo:addPlayer(e)|Adds a player to the Panel's player list. these players gonne see the Panel|
-|xdo:removePlayer(e)|Removes a player from the Panel's player list.|
-|xdo:create()|Creates the Panel on all players of the players's list|
-|xdo:modify()|Modifies created Panels on all players of player's list. Does not create the Panel again if it got removed!.|
-|xdo:closePlayer(e)|Closes the Panel on the specified player.|
-|xdo:closeAll()|Closes the Panel on all players of player's list|
 |xdo:addSheet(sxdp)|name,panel,icon(material name or icon) Adds a new tab.Icon names can be found here: http://wiki.garrysmod.com/page/Silkicons  Note: use \"icon16/<Icon-name>.png\" as material name for icons. E.g. \"icon16/accept.png\"|
+|xdo:closeTab(s)|Closes the tab with the given name.|
+|xdo:getColor(e)|Returns the color of the panel.|
+|xdo:getColor4(e)|Returns the color of the panel.|
+|xdo:getColor4(e)|Returns the color of the panel.|
+|xdo:setPos(nn)|Sets the position.|
+|xdo:setPos(xv2)|Sets the position.|
+|xdo:getPos(e)|Returns the position.|
+|xdo:setSize(nn)|Sets the size.|
+|xdo:setSize(xv2)|Sets the size.|
+|xdo:getSize(e)|Returns the size.|
+|xdo:setWidth(n)|Sets only the width.|
+|xdo:getWidth(e)|Returns the width.|
+|xdo:setHeight(n)|Sets only the height.|
+|xdo:getHeight(e)|Returns the height.|
+|xdo:setVisible(n)|Sets whether or not the the element is visible.|
+|xdo:setVisible(ne)|Sets whether or not the the element is visible only for the provided player. This function automatically calls modify internally.|
+|xdo:isVisible(e)|Returns whether or not the the element is visible.|
+|xdo:dock(n)|Sets the docking mode. See _DOCK_* constants.|
+|xdo:dockMargin(nnnn)|Sets the margin when docked.|
+|xdo:dockPadding(nnnn)|Sets the padding when docked.|
+|xdo:create()|Creates the element for every player in the player list.|
+|xdo:create(r)|Creates the element for every player in the provided list|
+|xdo:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
+|xdo:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdo:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
+|xdo:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
+|xdo:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
+|xdo:removePlayer(e)|Removes a player from the elements's player list.|
+|xdo:remove(e)|Removes this element only on the specified player and also removes the player from the element's player list. (e.g. calling create() again won't target this player anymore)|
+|xdo:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
+|xdo:getPlayers()|Retrieve the current player list of this element.|
+|xdo:setPlayers(r)|Sets the player list for this element.|
 
 
 <a name="dpanel"><h3>dpanel(xdp)</h3></a>
 
 | Function | Description |
 |---|---|
-|xdp:setPos(nn)|Sets the position of the Panel.|
-|xdp:setPos(xv2)|Sets the position of the Panel.|
-|xdp:setSize(nn)|Sets the size of the Panel.|
-|xdp:setSize(xv2)|Sets the size of the Panel.|
-|xdp:getSize()|Sets the size of the Panel.|
+|xdp:center()|Centers the panel.|
 |xdp:setColor(v)|Sets the color of the Panel.|
 |xdp:setColor(vn)|Sets the color of the Panel.|
+|xdp:setColor(xv4)|Sets the color of the Panel.|
 |xdp:setColor(nnn)|Sets the color of the Panel.|
 |xdp:setColor(nnnn)|Sets the color of the Panel.|
-|xdp:getColor()|Returns the color of the Panel.|
-|xdp:getColor4()|Returns the color of the Panel.|
-|xdp:setVisible(n)|Makes the Panel invisible or visible. For all players inside the Panel's players list.|
-|xdp:addPlayer(e)|Adds a player to the Panel's player list. these players gonne see the Panel|
-|xdp:removePlayer(e)|Removes a player from the Panel's player list.|
-|xdp:create()|Creates the Panel on all players of the players's list|
-|xdp:modify()|Modifies the Panel on all players of the player's list. Does not create the Panel again if it got removed!.|
-|xdp:closePlayer(e)|Closes the Panel on the specified player.|
-|xdp:closeAll()|Closes the Panel on all players of player's list|
-
-
-<a name="dbutton"><h3>dbutton(xdb)</h3></a>
-
-| Function | Description |
-|---|---|
-|xdb:isVisible()|Returns wheather the Panel is visible or not.|
-|xdb:setPos(nn)|Sets the position of the Panel.|
-|xdb:setPos(xv2)|Sets the position of the Panel.|
-|xdb:getPos()|Sets the position of the Panel.|
-|xdb:setSize(nn)|Sets the size of the Panel.|
-|xdb:setSize(xv2)|Sets the size of the Panel.|
-|xdb:getSize()|Returns the size of the Panel.|
-|xdb:setColor(v)|Sets the color of the Panel.|
-|xdb:setColor(vn)|Sets the color of the Panel.|
-|xdb:setColor(xv4)|Sets the color of the Panel.|
-|xdb:setColor(nnn)|Sets the color of the Panel.|
-|xdb:setColor(nnnn)|Sets the color of the Panel.|
-|xdb:getColor()|Returns the color of the Panel.|
-|xdb:getColor4()|Returns the color of the Panel.|
-|xdb:setEnabled(n)|Enables/disables the button.|
-|xdb:getEnabled(e)|Returns if the button is disabled or not.|
-|xdb:setVisible(n)|Makes the Panel invisible or visible.|
-|xdb:isVisible()|Returns wheather the Panel is visible or not.|
-|xdb:addPlayer(e)|Adds a player to the Panel's player list. these players gonne see the Panel|
-|xdb:removePlayer(e)|Removes a player from the Panel's player list.|
-|xdb:create()|Creates the Panel on all players of the players's list|
-|xdb:modify()|Modifies created Panels on all players of player's list. Does not create the Panel again if it got removed!.|
-|xdb:closePlayer(e)|Closes the Panel on the specified player.|
-|xdb:closeAll()|Closes the Panel on all players of player's list|
-|xdb:setCornerRadius(n)|Radius of the rounded corners, works best with a multiple of 2.|
-|xdb:setIcon(s)|The image file to use, relative to '/materials/' Icon names can be found here: http://wiki.garrysmod.com/page/Silkicons  Note: use \"icon16/<Icon-name>.png\" as material name for icons. E.g. \"icon16/accept.png\"|
-|xdb:setText(s)|Sets the label of the Button.|
-|xdb:getText()|Returns the label of the Button.|
+|xdp:getColor(e)|Returns the color of the Panel.|
+|xdp:getColor4(e)|Returns the color of the Panel.|
+|xdp:setPos(nn)|Sets the position.|
+|xdp:setPos(xv2)|Sets the position.|
+|xdp:getPos(e)|Returns the position.|
+|xdp:setSize(nn)|Sets the size.|
+|xdp:setSize(xv2)|Sets the size.|
+|xdp:getSize(e)|Returns the size.|
+|xdp:setWidth(n)|Sets only the width.|
+|xdp:getWidth(e)|Returns the width.|
+|xdp:setHeight(n)|Sets only the height.|
+|xdp:getHeight(e)|Returns the height.|
+|xdp:setVisible(n)|Sets whether or not the the element is visible.|
+|xdp:setVisible(ne)|Sets whether or not the the element is visible only for the provided player. This function automatically calls modify internally.|
+|xdp:isVisible(e)|Returns whether or not the the element is visible.|
+|xdp:dock(n)|Sets the docking mode. See _DOCK_* constants.|
+|xdp:dockMargin(nnnn)|Sets the margin when docked.|
+|xdp:dockPadding(nnnn)|Sets the padding when docked.|
+|xdp:create()|Creates the element for every player in the player list.|
+|xdp:create(r)|Creates the element for every player in the provided list|
+|xdp:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
+|xdp:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdp:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
+|xdp:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
+|xdp:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
+|xdp:removePlayer(e)|Removes a player from the elements's player list.|
+|xdp:remove(e)|Removes this element only on the specified player and also removes the player from the element's player list. (e.g. calling create() again won't target this player anymore)|
+|xdp:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
+|xdp:getPlayers()|Retrieve the current player list of this element.|
+|xdp:setPlayers(r)|Sets the player list for this element.|
 
 
 <a name="dmodelpanel"><h3>dmodelpanel(xdk)</h3></a>
 
 | Function | Description |
 |---|---|
-|xdk:setPos(nn)|Sets the position of the DModelPanel.|
-|xdk:setPos(xv2)|Sets the position of the DModelPanel.|
-|xdk:setSize(nn)|Sets the size of the Panel.|
-|xdk:setSize(xv2)|Sets the size of the Panel.|
-|xdk:getSize()|Sets the size of the Panel.|
-|xdk:setColor(v)|Sets the color of the Panel.|
-|xdk:setColor(vn)|Sets the color of the Panel.|
-|xdk:setColor(nnn)|Sets the color of the Panel.|
-|xdk:setColor(nnnn)|Sets the color of the Panel.|
-|xdk:getColor()|Returns the color of the Panel.|
-|xdk:getColor4()|Returns the color of the Panel.|
-|xdk:setVisible(n)|Makes the Panel invisible or visible. For all players on the Panel's players list.|
-|xdk:isVisible()|Returns wheather the Panel is visible or not.|
-|xdk:addPlayer(e)|Adds a player to the Panel's player list. these players gonne see the Panel|
-|xdk:removePlayer(e)|Removes a player from the Panel's player list.|
-|xdk:create()|Creates the Panel on all players of the players's list|
-|xdk:modify()|Modifies the Panel on all players of the player's list. Does not create the Panel again if it got removed!.|
-|xdk:closePlayer(e)|Closes the Panel on the specified player.|
-|xdk:closeAll()|Closes the Panel on all players of player's list|
+|xdk:setColor(v)|Sets the color.|
+|xdk:setColor(vn)|Sets the color.|
+|xdk:setColor(nnn)|Sets the color.|
+|xdk:setColor(nnnn)|Sets the color.|
 |xdk:setModel(s)|Sets the model.|
-|xdk:setFOV(s)|Sets the FOV.|
-|xdk:getModel()|Returns the model of the DModelPanel|
 |xdk:setFOV(s)|Sets the FOV.|
 |xdk:setCamPos(v)|Sets the position of the camera.|
 |xdk:setLookAt(v)|Makes the panel's camera face the given position.|
@@ -321,241 +337,460 @@ Dframe:modify()
 |xdk:setDirectionalLight(nv)|Creates a directional light and sets the color and direction. Use _BOX_* constants to set the direction.|
 |xdk:setDrawOutlinedRect(v)|Draws an outlined rectangle around the model panel.|
 |xdk:setDrawOutlinedRect(xv4)|Draws an outlined rectangle around the model panel.|
+|xdk:getModel(e)|Returns the model.|
+|xdk:getColor(e)|Returns the color.|
+|xdk:getColor4(e)|Returns the color.|
+|xdk:setPos(nn)|Sets the position.|
+|xdk:setPos(xv2)|Sets the position.|
+|xdk:getPos(e)|Returns the position.|
+|xdk:setSize(nn)|Sets the size.|
+|xdk:setSize(xv2)|Sets the size.|
+|xdk:getSize(e)|Returns the size.|
+|xdk:setWidth(n)|Sets only the width.|
+|xdk:getWidth(e)|Returns the width.|
+|xdk:setHeight(n)|Sets only the height.|
+|xdk:getHeight(e)|Returns the height.|
+|xdk:setVisible(n)|Sets whether or not the the element is visible.|
+|xdk:setVisible(ne)|Sets whether or not the the element is visible only for the provided player. This function automatically calls modify internally.|
+|xdk:isVisible(e)|Returns whether or not the the element is visible.|
+|xdk:dock(n)|Sets the docking mode. See _DOCK_* constants.|
+|xdk:dockMargin(nnnn)|Sets the margin when docked.|
+|xdk:dockPadding(nnnn)|Sets the padding when docked.|
+|xdk:create()|Creates the element for every player in the player list.|
+|xdk:create(r)|Creates the element for every player in the provided list|
+|xdk:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
+|xdk:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdk:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
+|xdk:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
+|xdk:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
+|xdk:removePlayer(e)|Removes a player from the elements's player list.|
+|xdk:remove(e)|Removes this element only on the specified player and also removes the player from the element's player list. (e.g. calling create() again won't target this player anymore)|
+|xdk:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
+|xdk:getPlayers()|Retrieve the current player list of this element.|
+|xdk:setPlayers(r)|Sets the player list for this element.|
 
 
 <a name="dlistview"><h3>dlistview(xdv)</h3></a>
 
 | Function | Description |
 |---|---|
-|xdv:setPos(nn)|Sets the position of the Panel.|
-|xdv:setPos(xv2)|Sets the position of the Panel.|
-|xdv:getPos()|Sets the position of the Panel.|
-|xdv:setSize(nn)|Sets the size of the Panel.|
-|xdv:setSize(xv2)|Sets the size of the Panel.|
-|xdv:getSize()|Returns the size of the Panel.|
-|xdv:setColor(v)|Sets the color of the Panel.|
-|xdv:setColor(vn)|Sets the color of the Panel.|
-|xdv:setColor(xv4)|Sets the color of the Panel.|
-|xdv:setColor(nnn)|Sets the color of the Panel.|
-|xdv:setColor(nnnn)|Sets the color of the Panel.|
-|xdv:getColor()|Returns the color of the Panel.|
-|xdv:getColor4()|Returns the color of the Panel.|
-|xdv:setVisible(n)|Makes the Panel invisible or visible.|
-|xdv:isVisible()|Returns wheather the Panel is visible or not.|
-|xdv:addPlayer(e)|Adds a player to the Panel's player list. these players gonne see the Panel|
-|xdv:removePlayer(e)|Removes a player from the Panel's player list.|
-|xdv:create()|Creates the Panel on all players of the players's list|
-|xdv:modify()|Modifies created Panels on all players of player's list. Does not create the Panel again if it got removed!.|
-|xdv:closePlayer(e)|Closes the Panel on the specified player.|
-|xdv:closeAll()|Closes the Panel on all players of player's list|
-|xdv:addColumn(s)|Adds a column to the Listview.|
-|xdv:addColumn(sn)|Adds a column to the Listview. If width is 0, it will autosize to fill the space.|
-|xdv:addColumn(snn)|Adds a column to the Listview. if width is 0, it will autosize to fill the space. For the position, order of operation matters here, adding columns with the wrong position index can cause LUA errors.|
-|xdv:addLine(s)|Adds a line to the list Listview. (Hardcoded max of 200 lines)|
-|xdv:setMultiSelect(n)|Sets whether multiple lines can be selected by the user by using the Ctrl or Shift key|
+|xdv:addColumn(s)|Adds a column to the listview.|
+|xdv:addColumn(sn)|Adds a column to the listview. If width is 0, it will autosize to fill the space.|
+|xdv:addColumn(snn)|Adds a column to the listview. if width is 0, it will autosize to fill the space. For the position, order of operation matters here, adding columns with the wrong position index can cause LUA errors.|
+|xdv:addLine()|Adds a line to the list listview. (Hardcoded max of 200 lines)|
+|xdv:setMultiSelect(n)|Sets whether multiple lines can be selected by the user by using the ctrl or shift key|
+|xdv:getIndex(e)|Returns the selected index.|
+|xdv:getValues(e)|Returns the selected values.|
+|xdv:clear()|Clears the listview.|
+|xdv:removeLine(n)|Remove the line.|
+|xdv:sortByColumn(nn)|Sort by a column.|
+|xdv:setPos(nn)|Sets the position.|
+|xdv:setPos(xv2)|Sets the position.|
+|xdv:getPos(e)|Returns the position.|
+|xdv:setSize(nn)|Sets the size.|
+|xdv:setSize(xv2)|Sets the size.|
+|xdv:getSize(e)|Returns the size.|
+|xdv:setWidth(n)|Sets only the width.|
+|xdv:getWidth(e)|Returns the width.|
+|xdv:setHeight(n)|Sets only the height.|
+|xdv:getHeight(e)|Returns the height.|
+|xdv:setVisible(n)|Sets whether or not the the element is visible.|
+|xdv:setVisible(ne)|Sets whether or not the the element is visible only for the provided player. This function automatically calls modify internally.|
+|xdv:isVisible(e)|Returns whether or not the the element is visible.|
+|xdv:dock(n)|Sets the docking mode. See _DOCK_* constants.|
+|xdv:dockMargin(nnnn)|Sets the margin when docked.|
+|xdv:dockPadding(nnnn)|Sets the padding when docked.|
+|xdv:create()|Creates the element for every player in the player list.|
+|xdv:create(r)|Creates the element for every player in the provided list|
+|xdv:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
+|xdv:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdv:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
+|xdv:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
+|xdv:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
+|xdv:removePlayer(e)|Removes a player from the elements's player list.|
+|xdv:remove(e)|Removes this element only on the specified player and also removes the player from the element's player list. (e.g. calling create() again won't target this player anymore)|
+|xdv:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
+|xdv:getPlayers()|Retrieve the current player list of this element.|
+|xdv:setPlayers(r)|Sets the player list for this element.|
 
 
 <a name="dlabel"><h3>dlabel(xdl)</h3></a>
 
 | Function | Description |
 |---|---|
-|xdl:setPos(nn)|Sets the position of the Panel.|
-|xdl:setPos(xv2)|Sets the position of the Panel.|
-|xdl:getPos()|Sets the position of the Panel.|
-|xdl:setSize(nn)|Sets the size of the Panel.|
-|xdl:setSize(xv2)|Sets the size of the Panel.|
-|xdl:getSize()|Returns the size of the Panel. May differ from the actual size on the client if its resizable.|
-|xdl:setFont(s)|Sets the font.|
-|xdl:setFont(sn)|Sets the font and text size.|
-|xdl:setDrawOutlinedRect(v)|Draws an outlined rect around the text with the given color.|
-|xdl:setDrawOutlinedRect(v4)|Draws an outlined rect around the text with the given color.|
-|xdl:setColor(v)|Sets the Text Color.|
-|xdl:setColor(vn)|Sets the Text Color.|
-|xdl:setColor(xv4)|Sets the Text Color.|
-|xdl:setColor(nnn)|Sets the Text Color.|
-|xdl:setColor(nnnn)|Sets the Text Color.|
-|xdl:getColor()|Returns the Text Color.|
-|xdl:getColor4()|Returns the Text Color.|
-|xdl:setVisible(n)|Makes the Panel invisible or visible.|
-|xdl:isVisible()|Returns wheather the Panel is visible or not.|
-|xdl:addPlayer(e)|Adds a player to the Panel's player list. these players gonne see the Panel|
-|xdl:removePlayer(e)|Removes a player from the Panel's player list.|
-|xdl:create()|Creates the Panel on all players of the players's list|
-|xdl:modify()|Modifies the Panel on all players of the player's list. Does not create the Panel again if it got removed!.|
-|xdl:closePlayer(e)|Closes the Panel on the specified player.|
-|xdl:closeAll()|Closes the Panel on all players of player's list|
+|xdl:setTextColor(v)|Sets the text color.|
+|xdl:setTextColor(vn)|Sets the text color.|
+|xdl:setTextColor(xv4)|Sets the text color.|
+|xdl:setTextColor(nnn)|Sets the text color.|
+|xdl:setTextColor(nnnn)|Sets the text color.|
 |xdl:setText(s)|Sets the label of the Label.|
-|xdl:getText()|Returns the label of the Label.|
+|xdl:setFont(s)|Sets the font.|
+|xdl:setFont(sn)|Sets the font and fontsize.|
+|xdl:setDrawOutlinedRect(v)|Draws an outlined rect around the text with the given color.|
+|xdl:setDrawOutlinedRect(xv4)|Draws an outlined rect around the text with the given color.|
+|xdl:setAutoStretchVertical(n)|Automatically adjusts the height of the label dependent of the height of the text inside of it.|
+|xdl:setWrap(n)|Sets whether text wrapping should be enabled or disabled on label. Use DLabel:SetAutoStretchVertical to automatically correct vertical size.|
+|xdl:getColor(e)|Returns the text color.|
+|xdl:getColor4(e)|Returns the text color.|
+|xdl:getText(e)|Returns the text of the Label.|
+|xdl:setPos(nn)|Sets the position.|
+|xdl:setPos(xv2)|Sets the position.|
+|xdl:getPos(e)|Returns the position.|
+|xdl:setSize(nn)|Sets the size.|
+|xdl:setSize(xv2)|Sets the size.|
+|xdl:getSize(e)|Returns the size.|
+|xdl:setWidth(n)|Sets only the width.|
+|xdl:getWidth(e)|Returns the width.|
+|xdl:setHeight(n)|Sets only the height.|
+|xdl:getHeight(e)|Returns the height.|
+|xdl:setVisible(n)|Sets whether or not the the element is visible.|
+|xdl:setVisible(ne)|Sets whether or not the the element is visible only for the provided player. This function automatically calls modify internally.|
+|xdl:isVisible(e)|Returns whether or not the the element is visible.|
+|xdl:dock(n)|Sets the docking mode. See _DOCK_* constants.|
+|xdl:dockMargin(nnnn)|Sets the margin when docked.|
+|xdl:dockPadding(nnnn)|Sets the padding when docked.|
+|xdl:create()|Creates the element for every player in the player list.|
+|xdl:create(r)|Creates the element for every player in the provided list|
+|xdl:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
+|xdl:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdl:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
+|xdl:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
+|xdl:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
+|xdl:removePlayer(e)|Removes a player from the elements's player list.|
+|xdl:remove(e)|Removes this element only on the specified player and also removes the player from the element's player list. (e.g. calling create() again won't target this player anymore)|
+|xdl:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
+|xdl:getPlayers()|Retrieve the current player list of this element.|
+|xdl:setPlayers(r)|Sets the player list for this element.|
 
 
 <a name="dimagebutton"><h3>dimagebutton(xib)</h3></a>
 
 | Function | Description |
 |---|---|
-|xib:setPos(nn)|Sets the position of the Panel.|
-|xib:setPos(xv2)|Sets the position of the Panel.|
-|xib:getPos()|Sets the position of the Panel.|
-|xib:setSize(nn)|Sets the size of the Panel.|
-|xib:setSize(xv2)|Sets the size of the Panel.|
-|xib:getSize()|Returns the size of the Panel.|
-|xib:setColor(v)|Sets the color of the Panel.|
-|xib:setColor(vn)|Sets the color of the Panel.|
-|xib:setColor(xv4)|Sets the color of the Panel.|
-|xib:setColor(nnn)|Sets the color of the Panel.|
-|xib:setColor(nnnn)|Sets the color of the Panel.|
-|xib:getColor()|Returns the color of the Panel.|
-|xib:getColor4()|Returns the color of the Panel.|
-|xib:setEnabled(n)|Enables/disables the ImageButton.|
-|xib:getEnabled(e)|Returns if the ImageButton is disabled or not.|
-|xib:setVisible(n)|Makes the Panel invisible or visible.|
-|xib:isVisible()|Returns wheather the Panel is visible or not.|
-|xib:addPlayer(e)|Adds a player to the Panel's player list. these players gonne see the Panel|
-|xib:removePlayer(e)|Removes a player from the Panel's player list.|
-|xib:create()|Creates the Panel on all players of the players's list|
-|xib:modify()|Modifies created Panels on all players of player's list. Does not create the Panel again if it got removed!.|
-|xib:closePlayer(e)|Closes the Panel on the specified player.|
-|xib:closeAll()|Closes the Panel on all players of player's list|
-|xib:setCornerRadius(n)|Radius of the rounded corners, works best with a multiple of 2.|
+|xib:setColor(v)|Sets the color of the button.|
+|xib:setColor(vn)|Sets the color of the button.|
+|xib:setColor(xv4)|Sets the color of the button.|
+|xib:setColor(nnn)|Sets the color of the button.|
+|xib:setColor(nnnn)|Sets the color of the button.|
+|xib:setTextColor(vvvv)|Sets the text color of the button.|
+|xib:setTextColor(xv4v4xv4v4)|Sets the text color of the button.|
+|xib:setText(s)|Sets the label. (Is hidden by the image)|
+|xib:setFont(s)|Sets the font.|
+|xib:setFont(sn)|Sets the font and fontsize.|
+|xib:setEnabled(n)|Enables/disables the imagebutton.|
+|xib:setCornerRadius(n)|Radius of the rounded corners.|
 |xib:setImage(s)|The image to use, relative to '/materials/' Icon names can be found here: http://wiki.garrysmod.com/page/Silkicons  Note: use \"icon16/<Icon-name>.png\" as material name for icons. E.g. \"icon16/accept.png\"|
-|xib:setKeepAspect(n)|Sets whether the DImageButton should keep the aspect ratio of its image. Note that this will not try to fit the image inside the button, but instead it will fill the button with the image.|
-|xib:setStretchToFit(n)|Sets whether the image inside the DImageButton should be stretched to fill the entire size of the button, without preserving aspect ratio.|
-|xib:setText(s)|Sets the label of the ImageButton.|
-|xib:getText()|Returns the label of the ImageButton.|
+|xib:setKeepAspect(n)|Sets whether the imagebutton should keep the aspect ratio of its image. Note that this will not try to fit the image inside the button, but instead it will fill the button with the image.|
+|xib:setStretchToFit(n)|Sets whether the image inside the imagebutton should be stretched to fill the entire size of the button, without preserving aspect ratio.|
+|xib:getColor(e)|Returns the color of the imagebutton.|
+|xib:getColor4(e)|Returns the color of the imagebutton.|
+|xib:getText(e)|Returns the label of the imagebutton.|
+|xib:getEnabled(e)|Returns if the ImageButton is disabled or not.|
+|xib:getImage(e)|Returns the image of the imagebutton.|
+|xib:setPos(nn)|Sets the position.|
+|xib:setPos(xv2)|Sets the position.|
+|xib:getPos(e)|Returns the position.|
+|xib:setSize(nn)|Sets the size.|
+|xib:setSize(xv2)|Sets the size.|
+|xib:getSize(e)|Returns the size.|
+|xib:setWidth(n)|Sets only the width.|
+|xib:getWidth(e)|Returns the width.|
+|xib:setHeight(n)|Sets only the height.|
+|xib:getHeight(e)|Returns the height.|
+|xib:setVisible(n)|Sets whether or not the the element is visible.|
+|xib:setVisible(ne)|Sets whether or not the the element is visible only for the provided player. This function automatically calls modify internally.|
+|xib:isVisible(e)|Returns whether or not the the element is visible.|
+|xib:dock(n)|Sets the docking mode. See _DOCK_* constants.|
+|xib:dockMargin(nnnn)|Sets the margin when docked.|
+|xib:dockPadding(nnnn)|Sets the padding when docked.|
+|xib:create()|Creates the element for every player in the player list.|
+|xib:create(r)|Creates the element for every player in the provided list|
+|xib:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
+|xib:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xib:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
+|xib:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
+|xib:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
+|xib:removePlayer(e)|Removes a player from the elements's player list.|
+|xib:remove(e)|Removes this element only on the specified player and also removes the player from the element's player list. (e.g. calling create() again won't target this player anymore)|
+|xib:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
+|xib:getPlayers()|Retrieve the current player list of this element.|
+|xib:setPlayers(r)|Sets the player list for this element.|
 
 
 <a name="dframe"><h3>dframe(xdf)</h3></a>
 
 | Function | Description |
 |---|---|
-|xdf:setPos(nn)|Sets the position of the Panel.|
-|xdf:setPos(xv2)|Sets the position of the Panel.|
-|xdf:center()|Sets the position of the Panel in the center of the screen.|
-|xdf:setSize(nn)|Sets the size of the Panel.|
-|xdf:setSize(xv2)|Sets the size of the Panel.|
-|xdf:getSize()|Sets the size of the Panel.|
-|xdf:setColor(v)|Sets the color of the Panel.|
-|xdf:setColor(vn)|Sets the color of the Panel.|
-|xdf:setColor(nnn)|Sets the color of the Panel.|
-|xdf:setColor(nnnn)|Sets the color of the Panel.|
-|xdf:getColor()|Returns the color of the Panel.|
-|xdf:getColor4()|Returns the color of the Panel.|
-|xdf:setVisible(n)|Makes the Panel invisible or visible. For all players on the Panel's players list.|
+|xdf:center()|Sets the position of the frame in the center of the screen.|
+|xdf:setColor(v)|Sets the color of the frame.|
+|xdf:setColor(vn)|Sets the color of the frame.|
+|xdf:setColor(xv4)|Sets the color of the frame.|
+|xdf:setColor(nnn)|Sets the color of the frame.|
+|xdf:setColor(nnnn)|Sets the color of the frame.|
+|xdf:setTitle(s)|Set the title of the frame.|
 |xdf:setBackgroundBlur(n)|Blurs background behind the frame.|
 |xdf:setIcon(s)|The image file to use, relative to '/materials/' Icon names can be found here: http://wiki.garrysmod.com/page/Silkicons  Note: use \"icon16/<Icon-name>.png\" as material name for icons. E.g. \"icon16/accept.png\"|
-|xdf:isVisible()|Returns wheather the Panel is visible or not.|
-|xdf:addPlayer(e)|Adds a player to the Panel's player list. these players gonne see the Panel|
-|xdf:removePlayer(e)|Removes a player from the Panel's player list.|
-|xdf:create()|Creates the Panel on all players of the players's list|
-|xdf:modify()|Modifies the Panel on all players of the player's list. Does not create the Panel again if it got removed!.|
-|xdf:closePlayer(e)|Closes the Panel on the specified player.|
-|xdf:closeAll()|Closes the Panel on all players of player's list|
-|xdf:setTitle(s)|Set the title of the DFrame.|
-|xdf:getTitle()|Returns the title of the DFrame|
-|xdf:setSizable(n)|Makes the DFrame resizable.|
-|xdf:isSizable()|Returns if the DFrame is resizable.|
+|xdf:setSizable(n)|Makes the frame resizable.|
 |xdf:showCloseButton(n)|Shows or hides the close button.|
-|xdf:isShowCloseButton()|Returns if the close button is visible.|
-|xdf:makePopup(n)|Makes the DFrame pop up after using <DFrame>:create(). See enableMouseInput() and enableKeyboardInput().|
-|xdf:enableMouseInput(n)|Enables the mouse input after using <DFrame>:create().|
-|xdf:enableKeyboardInput(n)|Enables the keyboard input after using <DFrame>:create().|
-|xdf:setDeleteOnClose(n)|Removes the Dframe when the close button is pressed or simply hides it (SetVisible(0)).|
-|xdf:getDeleteOnClose()|Returns if the Dframe gets removed on close.|
+|xdf:setDeleteOnClose(n)|Removes the frame when the close button is pressed or simply hides it (setVisible(0)).|
+|xdf:getColor(e)|Returns the color of the frame.|
+|xdf:getColor4(e)|Returns the color of the frame.|
+|xdf:getTitle(e)|Returns the title of the frame|
+|xdf:getSizable(e)|Returns if the frame is resizable.|
+|xdf:getShowCloseButton(e)|Returns if the close button is visible.|
+|xdf:getDeleteOnClose(e)|Returns if the frame gets removed on close.|
+|xdf:makePopup(n)|Makes the frame pop up after using DFrame:create(). See enableMouseInput() and enableKeyboardInput().|
+|xdf:enableMouseInput(n)|Enables the mouse input after using DFrame:create().|
+|xdf:enableKeyboardInput(n)|Enables the keyboard input after using DFrame:create().|
+|xdf:setPos(nn)|Sets the position.|
+|xdf:setPos(xv2)|Sets the position.|
+|xdf:getPos(e)|Returns the position.|
+|xdf:setSize(nn)|Sets the size.|
+|xdf:setSize(xv2)|Sets the size.|
+|xdf:getSize(e)|Returns the size.|
+|xdf:setWidth(n)|Sets only the width.|
+|xdf:getWidth(e)|Returns the width.|
+|xdf:setHeight(n)|Sets only the height.|
+|xdf:getHeight(e)|Returns the height.|
+|xdf:setVisible(n)|Sets whether or not the the element is visible.|
+|xdf:setVisible(ne)|Sets whether or not the the element is visible only for the provided player. This function automatically calls modify internally.|
+|xdf:isVisible(e)|Returns whether or not the the element is visible.|
+|xdf:dock(n)|Sets the docking mode. See _DOCK_* constants.|
+|xdf:dockMargin(nnnn)|Sets the margin when docked.|
+|xdf:dockPadding(nnnn)|Sets the padding when docked.|
+|xdf:create()|Creates the element for every player in the player list.|
+|xdf:create(r)|Creates the element for every player in the provided list|
+|xdf:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
+|xdf:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdf:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
+|xdf:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
+|xdf:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
+|xdf:removePlayer(e)|Removes a player from the elements's player list.|
+|xdf:remove(e)|Removes this element only on the specified player and also removes the player from the element's player list. (e.g. calling create() again won't target this player anymore)|
+|xdf:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
+|xdf:getPlayers()|Retrieve the current player list of this element.|
+|xdf:setPlayers(r)|Sets the player list for this element.|
 
 
 <a name="dcombobox"><h3>dcombobox(xcb)</h3></a>
 
 | Function | Description |
 |---|---|
-|xcb:setPos(nn)|Sets the position of the Panel.|
-|xcb:setPos(xv2)|Sets the position of the Panel.|
-|xcb:getPos()|Sets the position of the Panel.|
-|xcb:setSize(nn)|Sets the size of the Panel.|
-|xcb:setSize(xv2)|Sets the size of the Panel.|
+|xcb:addChoice(ss)|Adds a choice with a string value attached.|
+|xcb:addChoice(sn)|Adds a choice with a number value attached.|
+|xcb:addChoice(sxv2)|Adds a choice with a vector2 value attached.|
+|xcb:addChoice(sv)|Adds a choice with a vector value attached.|
+|xcb:addChoice(sxv4)|Adds a choice with a vector4 value attached.|
+|xcb:addChoice(sr)|Adds a choice with a array value attached.|
+|xcb:addChoice(st)|Adds a choice with a table value attached.|
+|xcb:addChoices(r)|Adds a list of choices. Values can be players, entities, strings and numbers. Every other datatype gets ignored.|
+|xcb:addChoices(t)|Adds a list of choices. Values can be players, entities, strings and numbers. Every other datatype gets ignored.|
+|xcb:clear()|Removes all choices.|
+|xcb:setText(s)|Sets the initial text.|
 |xcb:setSortItems(n)|Sorts the items alphabetically in the dropdown menu.|
-|xcb:getSize()|Returns the size of the Panel. May differ from the actual size on the client if its resizable.|
-|xcb:setVisible(n)|Makes the Panel invisible or visible.|
-|xcb:isVisible()|Returns wheather the Panel is visible or not.|
-|xcb:addPlayer(e)|Adds a player to the Panel's player list. these players gonne see the Panel|
-|xcb:removePlayer(e)|Removes a player from the Panel's player list.|
-|xcb:create()|Creates the Panel on all players of the players's list|
-|xcb:modify()|Modifies the Panel on all players of the player's list. Does not create the Panel again if it got removed!.|
-|xcb:closePlayer(e)|Closes the Panel on the specified player.|
-|xcb:closeAll()|Closes the Panel on all players of player's list|
-|xcb:setText(s)|Sets the label of the Combobox.|
-|xcb:getText()|Returns the label of the Combobox.|
-|xcb:addChoice(ss)|adds a choice with a string value attached.|
-|xcb:clear()|adds a choice with a string value attached.|
-|xcb:setValue(s)|sets the text thats gonne displayed on the box.|
-|xcb:getValue(s)|returns the Value of selected choice.|
+|xcb:getValue(e)|Returns the value.|
+|xcb:getValueID(e)|Returns the index of the value.|
+|xcb:getData(e)|Returns the data.|
+|xcb:setPos(nn)|Sets the position.|
+|xcb:setPos(xv2)|Sets the position.|
+|xcb:getPos(e)|Returns the position.|
+|xcb:setSize(nn)|Sets the size.|
+|xcb:setSize(xv2)|Sets the size.|
+|xcb:getSize(e)|Returns the size.|
+|xcb:setWidth(n)|Sets only the width.|
+|xcb:getWidth(e)|Returns the width.|
+|xcb:setHeight(n)|Sets only the height.|
+|xcb:getHeight(e)|Returns the height.|
+|xcb:setVisible(n)|Sets whether or not the the element is visible.|
+|xcb:setVisible(ne)|Sets whether or not the the element is visible only for the provided player. This function automatically calls modify internally.|
+|xcb:isVisible(e)|Returns whether or not the the element is visible.|
+|xcb:dock(n)|Sets the docking mode. See _DOCK_* constants.|
+|xcb:dockMargin(nnnn)|Sets the margin when docked.|
+|xcb:dockPadding(nnnn)|Sets the padding when docked.|
+|xcb:create()|Creates the element for every player in the player list.|
+|xcb:create(r)|Creates the element for every player in the provided list|
+|xcb:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
+|xcb:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xcb:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
+|xcb:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
+|xcb:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
+|xcb:removePlayer(e)|Removes a player from the elements's player list.|
+|xcb:remove(e)|Removes this element only on the specified player and also removes the player from the element's player list. (e.g. calling create() again won't target this player anymore)|
+|xcb:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
+|xcb:getPlayers()|Retrieve the current player list of this element.|
+|xcb:setPlayers(r)|Sets the player list for this element.|
 
 
 <a name="dcolormixer"><h3>dcolormixer(xde)</h3></a>
 
 | Function | Description |
 |---|---|
-|xde:setPos(nn)|Sets the position of the Panel.|
-|xde:setPos(xv2)|Sets the position of the Panel.|
-|xde:getPos()|Sets the position of the Panel.|
-|xde:setSize(nn)|Sets the size of the Panel.|
-|xde:setSize(xv2)|Sets the size of the Panel.|
-|xde:getSize()|Returns the size of the Panel. May differ from the actual size on the client if its resizable.|
 |xde:setColor(v)|Sets the default color|
 |xde:setColor(vn)|Sets the default color|
 |xde:setColor(xv4)|Sets the default color|
 |xde:setColor(nnn)|Sets the default color|
 |xde:setColor(nnnn)|Sets the default color|
-|xde:getColor()|Returns the current selected color.|
-|xde:getColor4()|Returns the current selected color.|
-|xde:setVisible(n)|Makes the Panel invisible or visible.|
-|xde:isVisible()|Returns wheather the Panel is visible or not.|
-|xde:addPlayer(e)|Adds a player to the Panel's player list|
-|xde:removePlayer(e)|Removes a player from the Panel's player list.|
-|xde:create()|Creates the Panel on all players of the players's list|
-|xde:modify()|Modifies the Panel on all players of the player's list. Does not create the Panel again if it got removed!.|
-|xde:closePlayer(e)|Closes the Panel on the specified player.|
-|xde:closeAll()|Closes the Panel on all players of player's list|
+|xde:setText(s)|Sets the label's text.|
+|xde:showPalette(n)|Show/hide the palette panel.|
+|xde:showAlphaBar(n)|Show/Hide the alpha bar.|
+|xde:showWangs(n)|Show/Hide the color indicators.|
+|xde:getColor(e)|Returns the current selected color.|
+|xde:getColor4(e)|Returns the current selected color.|
+|xde:setPos(nn)|Sets the position.|
+|xde:setPos(xv2)|Sets the position.|
+|xde:getPos(e)|Returns the position.|
+|xde:setSize(nn)|Sets the size.|
+|xde:setSize(xv2)|Sets the size.|
+|xde:getSize(e)|Returns the size.|
+|xde:setWidth(n)|Sets only the width.|
+|xde:getWidth(e)|Returns the width.|
+|xde:setHeight(n)|Sets only the height.|
+|xde:getHeight(e)|Returns the height.|
+|xde:setVisible(n)|Sets whether or not the the element is visible.|
+|xde:setVisible(ne)|Sets whether or not the the element is visible only for the provided player. This function automatically calls modify internally.|
+|xde:isVisible(e)|Returns whether or not the the element is visible.|
+|xde:dock(n)|Sets the docking mode. See _DOCK_* constants.|
+|xde:dockMargin(nnnn)|Sets the margin when docked.|
+|xde:dockPadding(nnnn)|Sets the padding when docked.|
+|xde:create()|Creates the element for every player in the player list.|
+|xde:create(r)|Creates the element for every player in the provided list|
+|xde:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
+|xde:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xde:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
+|xde:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
+|xde:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
+|xde:removePlayer(e)|Removes a player from the elements's player list.|
+|xde:remove(e)|Removes this element only on the specified player and also removes the player from the element's player list. (e.g. calling create() again won't target this player anymore)|
+|xde:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
+|xde:getPlayers()|Retrieve the current player list of this element.|
+|xde:setPlayers(r)|Sets the player list for this element.|
 
 
 <a name="dcheckboxlabel"><h3>dcheckboxlabel(xbl)</h3></a>
 
 | Function | Description |
 |---|---|
-|xbl:setPos(nn)|Sets the position of the panel.|
-|xbl:setPos(xv2)|Sets the position of the panel.|
-|xbl:getPos()|Sets the position of the panel.|
-|xbl:setSize(nn)|Sets the size of the panel.|
-|xbl:setSize(xv2)|Sets the size of the panel.|
-|xbl:getSize()|Returns the size of the panel. May differ from the actual size on the client if its resizable.|
-|xbl:setVisible(n)|Makes the panel invisible or visible.|
-|xbl:isVisible()|Returns wheather the panel is visible or not.|
-|xbl:addPlayer(e)|Adds a player to the Button's player list. these players gonne see the Panel|
-|xbl:removePlayer(e)|Removes a player from the Button's player list.|
-|xbl:create()|Creates the Panel on all players of the players's list|
-|xbl:modify()|Modifies the Panel on all players of the player's list. Does not create the Panel again if it got removed!.|
-|xbl:closePlayer(e)|Closes the Panel on the specified player.|
-|xbl:closeAll()|Closes the Panel on all players of player's list|
-|xbl:setText(s)|Sets the label of the Checkboxlabel.|
-|xbl:getText()|Returns the label of the Checkboxlabel.|
+|xbl:setText(s)|Sets the text for the checkbox.|
+|xbl:setChecked(n)|Sets whether or not the checkbox is checked.|
+|xbl:setIndent(n)|Sets the indentation of the element on the X axis.|
+|xbl:getText(e)|Returns the text of the checkbox.|
+|xbl:getChecked(e)|Returns whether or not the checkbox is checked.|
+|xbl:getIndent(e)|Returns the indentation of the element.|
+|xbl:setPos(nn)|Sets the position.|
+|xbl:setPos(xv2)|Sets the position.|
+|xbl:getPos(e)|Returns the position.|
+|xbl:setSize(nn)|Sets the size.|
+|xbl:setSize(xv2)|Sets the size.|
+|xbl:getSize(e)|Returns the size.|
+|xbl:setWidth(n)|Sets only the width.|
+|xbl:getWidth(e)|Returns the width.|
+|xbl:setHeight(n)|Sets only the height.|
+|xbl:getHeight(e)|Returns the height.|
+|xbl:setVisible(n)|Sets whether or not the the element is visible.|
+|xbl:setVisible(ne)|Sets whether or not the the element is visible only for the provided player. This function automatically calls modify internally.|
+|xbl:isVisible(e)|Returns whether or not the the element is visible.|
+|xbl:dock(n)|Sets the docking mode. See _DOCK_* constants.|
+|xbl:dockMargin(nnnn)|Sets the margin when docked.|
+|xbl:dockPadding(nnnn)|Sets the padding when docked.|
+|xbl:create()|Creates the element for every player in the player list.|
+|xbl:create(r)|Creates the element for every player in the provided list|
+|xbl:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
+|xbl:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xbl:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
+|xbl:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
+|xbl:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
+|xbl:removePlayer(e)|Removes a player from the elements's player list.|
+|xbl:remove(e)|Removes this element only on the specified player and also removes the player from the element's player list. (e.g. calling create() again won't target this player anymore)|
+|xbl:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
+|xbl:getPlayers()|Retrieve the current player list of this element.|
+|xbl:setPlayers(r)|Sets the player list for this element.|
 
 
 <a name="dcheckbox"><h3>dcheckbox(xdc)</h3></a>
 
 | Function | Description |
 |---|---|
-|xdc:setPos(nn)|Sets the position of the Panel.|
-|xdc:setPos(xv2)|Sets the position of the Panel.|
-|xdc:getPos()|Sets the position of the Panel.|
-|xdc:setSize(nn)|Sets the size of the Panel.|
-|xdc:setSize(xv2)|Sets the size of the Panel.|
-|xdc:getSize()|Returns the size of the Panel. May differ from the actual size on the client if its resizable.|
-|xdc:setVisible(n)|Makes the Panel invisible or visible.|
-|xdc:isVisible()|Returns wheather the Panel is visible or not.|
-|xdc:addPlayer(e)|Adds a player to the Panel's player list. these players gonne see the Panel|
-|xdc:removePlayer(e)|Removes a player from the Panel's player list.|
-|xdc:create()|Creates the Panel on all players of the players's list|
-|xdc:modify()|Modifies the Panel on all players of player's list. Does not create the Panel again if it got removed!.|
-|xdc:closePlayer(e)|Closes the Panel on the specified player.|
-|xdc:closeAll()|Closes the Panel on all players of player's list|
+|xdc:setChecked(n)|Sets whether or not the checkbox is checked.|
+|xdc:getChecked(e)|Returns whether or not the checkbox is checked.|
+|xdc:setPos(nn)|Sets the position.|
+|xdc:setPos(xv2)|Sets the position.|
+|xdc:getPos(e)|Returns the position.|
+|xdc:setSize(nn)|Sets the size.|
+|xdc:setSize(xv2)|Sets the size.|
+|xdc:getSize(e)|Returns the size.|
+|xdc:setWidth(n)|Sets only the width.|
+|xdc:getWidth(e)|Returns the width.|
+|xdc:setHeight(n)|Sets only the height.|
+|xdc:getHeight(e)|Returns the height.|
+|xdc:setVisible(n)|Sets whether or not the the element is visible.|
+|xdc:setVisible(ne)|Sets whether or not the the element is visible only for the provided player. This function automatically calls modify internally.|
+|xdc:isVisible(e)|Returns whether or not the the element is visible.|
+|xdc:dock(n)|Sets the docking mode. See _DOCK_* constants.|
+|xdc:dockMargin(nnnn)|Sets the margin when docked.|
+|xdc:dockPadding(nnnn)|Sets the padding when docked.|
+|xdc:create()|Creates the element for every player in the player list.|
+|xdc:create(r)|Creates the element for every player in the provided list|
+|xdc:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
+|xdc:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdc:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
+|xdc:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
+|xdc:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
+|xdc:removePlayer(e)|Removes a player from the elements's player list.|
+|xdc:remove(e)|Removes this element only on the specified player and also removes the player from the element's player list. (e.g. calling create() again won't target this player anymore)|
+|xdc:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
+|xdc:getPlayers()|Retrieve the current player list of this element.|
+|xdc:setPlayers(r)|Sets the player list for this element.|
+
+
+<a name="dbutton"><h3>dbutton(xdb)</h3></a>
+
+| Function | Description |
+|---|---|
+|xdb:setColor(v)|Sets the color of the button.|
+|xdb:setColor(vn)|Sets the color of the button.|
+|xdb:setColor(xv4)|Sets the color of the button.|
+|xdb:setColor(nnn)|Sets the color of the button.|
+|xdb:setColor(nnnn)|Sets the color of the button.|
+|xdb:setTextColor(vvvv)|Sets the color for each corresponding state of the button.|
+|xdb:setTextColor(xv4v4xv4v4)|Sets the color for each corresponding state of the button.|
+|xdb:setText(s)|Sets the label of the button.|
+|xdb:setFont(s)|Sets the font of the text.|
+|xdb:setFont(sn)|Sets the font and fontsize of the text.|
+|xdb:setCornerRadius(n)|Radius of the rounded corners, works best with a multiple of 2.|
+|xdb:setIcon(s)|The image file to use, relative to '/materials/' Icon names can be found here: http://wiki.garrysmod.com/page/Silkicons  Note: use \"icon16/<Icon-name>.png\" as material name for icons. E.g. \"icon16/accept.png\"|
+|xdb:setEnabled(n)|Enables/disables the button.|
+|xdb:getColor(e)|Returns the color of the button.|
+|xdb:getColor4(e)|Returns the color of the button.|
+|xdb:getText(e)|Returns the label of the button.|
+|xdb:getEnabled(e)|Returns if the button is disabled or not.|
+|xdb:setPos(nn)|Sets the position.|
+|xdb:setPos(xv2)|Sets the position.|
+|xdb:getPos(e)|Returns the position.|
+|xdb:setSize(nn)|Sets the size.|
+|xdb:setSize(xv2)|Sets the size.|
+|xdb:getSize(e)|Returns the size.|
+|xdb:setWidth(n)|Sets only the width.|
+|xdb:getWidth(e)|Returns the width.|
+|xdb:setHeight(n)|Sets only the height.|
+|xdb:getHeight(e)|Returns the height.|
+|xdb:setVisible(n)|Sets whether or not the the element is visible.|
+|xdb:setVisible(ne)|Sets whether or not the the element is visible only for the provided player. This function automatically calls modify internally.|
+|xdb:isVisible(e)|Returns whether or not the the element is visible.|
+|xdb:dock(n)|Sets the docking mode. See _DOCK_* constants.|
+|xdb:dockMargin(nnnn)|Sets the margin when docked.|
+|xdb:dockPadding(nnnn)|Sets the padding when docked.|
+|xdb:create()|Creates the element for every player in the player list.|
+|xdb:create(r)|Creates the element for every player in the provided list|
+|xdb:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
+|xdb:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdb:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
+|xdb:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
+|xdb:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
+|xdb:removePlayer(e)|Removes a player from the elements's player list.|
+|xdb:remove(e)|Removes this element only on the specified player and also removes the player from the element's player list. (e.g. calling create() again won't target this player anymore)|
+|xdb:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
+|xdb:getPlayers()|Retrieve the current player list of this element.|
+|xdb:setPlayers(r)|Sets the player list for this element.|
 
 <a name="MissingE2Functions"><h3>Missing Descriptions [Work in Progress]</h3></a>
 These are E2 functions that are still missing a description.
@@ -564,75 +799,6 @@ The functions get extracted automatically so some functions might be missing.
 |---|---|
 |dtextentry:getText(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dtextentry.lua|
 |dslider:setDark(number dark)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dslider.lua|
-|dslider:getColor(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dslider.lua|
-|dslider:getColor4(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dslider.lua|
-|dslider:getValue(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dslider.lua|
-|dslider:getMin(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dslider.lua|
-|dslider:getMax(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dslider.lua|
 |dpropertysheet:addSheet(string name,xdp panel,string icon)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dpropertysheet.lua|
-|dpropertysheet:closeTab(string name)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dpropertysheet.lua|
-|dpropertysheet:getColor(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dpropertysheet.lua|
-|dpropertysheet:getColor4(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dpropertysheet.lua|
-|dpropertysheet:getText(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dpropertysheet.lua|
-|dpanel:center()|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dpanel.lua|
-|dpanel:getColor(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dpanel.lua|
-|dpanel:getColor4(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dpanel.lua|
-|dmodelpanel:getColor(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:getColor4(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dmodelpanel:getModel(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dmodelpanel.lua|
-|dlistview:getColor(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dlistview.lua|
-|dlistview:getColor4(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dlistview.lua|
-|dlistview:getIndex(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dlistview.lua|
-|dlistview:getValues(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dlistview.lua|
-|dlistview:clear()|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dlistview.lua|
-|dlistview:removeLine(number line)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dlistview.lua|
-|dlistview:sortByColumn(number columnIndex,number descending)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dlistview.lua|
-|dlabel:setTextColor(vector col)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dlabel.lua|
-|dlabel:setTextColor(vector col,number alpha)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dlabel.lua|
-|dlabel:setTextColor(vector4 col)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dlabel.lua|
-|dlabel:setTextColor(number red,number green,number blue)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dlabel.lua|
-|dlabel:setTextColor(number red,number green,number blue,number alpha)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dlabel.lua|
-|dlabel:setAutoStretchVertical(number enabled)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dlabel.lua|
-|dlabel:setWrap(number textwrap)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dlabel.lua|
-|dlabel:getColor(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dlabel.lua|
-|dlabel:getColor4(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dlabel.lua|
-|dlabel:getText(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dlabel.lua|
-|dimagebutton:setTextColor(vector normal,vector pressed, vector hover,vector disabled)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dimagebutton.lua|
-|dimagebutton:setTextColor(vector4 normal,vector4 pressed, vector4 hover,vector4 disabled)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dimagebutton.lua|
-|dimagebutton:setFont(string font)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dimagebutton.lua|
-|dimagebutton:setFont(string font, number fontsize)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dimagebutton.lua|
-|dimagebutton:getColor(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dimagebutton.lua|
-|dimagebutton:getColor4(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dimagebutton.lua|
-|dimagebutton:getText(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dimagebutton.lua|
-|dimagebutton:getText(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dimagebutton.lua|
-|dframe:getColor(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dframe.lua|
-|dframe:getColor4(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dframe.lua|
-|dframe:getTitle(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dframe.lua|
-|dframe:getSizable(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dframe.lua|
-|dframe:getShowCloseButton(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dframe.lua|
-|dframe:getDeleteOnClose(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dframe.lua|
 |dframe:makePopup()|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dframe.lua|
 |test()|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\defaultdermafunctions.lua|
-|dcombobox:addChoices(array dataList)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dcombobox.lua|
-|dcombobox:addChoices(table dataList)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dcombobox.lua|
-|dcombobox:getValueID(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dcombobox.lua|
-|dcombobox:getData(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dcombobox.lua|
-|dcolormixer:setText(string label)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dcolormixer.lua|
-|dcolormixer:showPalette(number visible)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dcolormixer.lua|
-|dcolormixer:showAlphaBar(number visible)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dcolormixer.lua|
-|dcolormixer:showWangs(number visible)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dcolormixer.lua|
-|dcolormixer:getColor(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dcolormixer.lua|
-|dcolormixer:getColor4(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dcolormixer.lua|
-|dcheckboxlabel:setChecked(n checked)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dcheckboxlabel.lua|
-|dcheckboxlabel:setIndent(n indent)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dcheckboxlabel.lua|
-|dcheckboxlabel:getChecked(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dcheckboxlabel.lua|
-|dcheckboxlabel:getIndent(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dcheckboxlabel.lua|
-|dcheckbox:setChecked(n checked)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dcheckbox.lua|
-|dcheckbox:getChecked(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dcheckbox.lua|
-|dbutton:setTextColor(vector normal,vector pressed, vector hover,vector disabled)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dbutton.lua|
-|dbutton:setTextColor(vector4 normal,vector4 pressed, vector4 hover,vector4 disabled)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dbutton.lua|
-|dbutton:setFont(string font)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dbutton.lua|
-|dbutton:setFont(string font, number fontsize)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dbutton.lua|
-|dbutton:getColor(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dbutton.lua|
-|dbutton:getColor4(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dbutton.lua|
-|dbutton:getText(entity ply)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dbutton.lua|
