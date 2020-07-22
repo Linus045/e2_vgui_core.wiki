@@ -4,7 +4,7 @@
 <li><a href="#dcombobox">DCombobox</a></li>
 <li><a href="#dtextentry">DTextentry</a></li>
 <li><a href="#dspawnicon">DSpawnicon [WIP]</a></li>
-<li><a href="#dslider">DSlider [WIP]</a></li>
+<li><a href="#dslider">DSlider</a></li>
 <li><a href="#dpropertysheet">DPropertysheet [WIP]</a></li>
 <li><a href="#dpanel">DPanel [WIP]</a></li>
 <li><a href="#dmodelpanel">DModelpanel [WIP]</a></li>
@@ -85,6 +85,43 @@ if(first()) {
     if(vguiClkPanelID() == BtnPrint) {
         local Text = EdName:getText(vguiClkPlayer())
         print(format("Hello %s, your message is: %s",vguiClkPlayer():name(), Text))
+    }
+}
+```
+
+
+<a name="dslider"><h3>DSlider Example</h3></a>
+```golo
+@name DSlider_Example
+@persist Frame:dframe SlDistance:dslider BtnSpawn:dbutton
+
+if(first()) {
+    runOnVgui(1)
+
+    Frame = dframe(1)
+    Frame:setPos(80,200)
+    Frame:setSize(300, 110)
+    Frame:makePopup()
+    Frame:create()
+    
+    SlDistance = dslider(2, Frame)
+    SlDistance:setPos(20,50)
+    SlDistance:setMin(0)
+    SlDistance:setMax(200)
+    SlDistance:setValue(30)
+    SlDistance:setDecimals(0)
+    SlDistance:setWidth(280)
+    SlDistance:create()
+    
+    BtnSpawn = dbutton(3, Frame)
+    BtnSpawn:setPos(20,80)
+    BtnSpawn:setText("Spawn")
+    BtnSpawn:create()
+}elseif(vguiClk()){
+    if(vguiClkPanelID() == BtnSpawn) {
+        print("Spawning")
+        local Distance = SlDistance:getValue(vguiClkPlayer())
+        propSpawn("models/props_borealis/bluebarrel001.mdl", entity():toWorld(vec(0,0,Distance)), ang(), 1)
     }
 }
 ```
