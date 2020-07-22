@@ -1,0 +1,60 @@
+## Examples for different types
+
+<ul>
+<li><a href="#dcombobox">DCombobox</a></li>
+<li><a href="#dtextentry">DTextentry [WIP]</a></li>
+<li><a href="#dspawnicon">DSpawnicon [WIP]</a></li>
+<li><a href="#dslider">DSlider [WIP]</a></li>
+<li><a href="#dpropertysheet">DPropertysheet [WIP]</a></li>
+<li><a href="#dpanel">DPanel [WIP]</a></li>
+<li><a href="#dmodelpanel">DModelpanel [WIP]</a></li>
+<li><a href="#dlistview">DListview [WIP]</a></li>
+<li><a href="#dlabel">DLabel [WIP]</a></li>
+<li><a href="#dimagebutton">DImagebutton [WIP]</a></li>
+<li><a href="#dframe">DFrame [WIP]</a></li>
+<li><a href="#dcombobox">DCombobox [WIP]</a></li>
+<li><a href="#dcolormixer">DColormixer [WIP]</a></li>
+<li><a href="#dcheckboxlabel">DCheckboxlabel [WIP]</a></li>
+<li><a href="#dcheckbox">DCheckbox [WIP]</a></li>
+<li><a href="#dbutton">DButton [WIP]</a></li>
+</ul>
+
+---
+<a name="dcombobox"><h3>DCombobox Example</h3></a>
+```golo
+@name DCombobox_Example
+@persist Frame:dframe CBPositions:dcombobox
+
+if(first()) {
+    runOnVgui(1)
+
+    Frame = dframe(1)
+    Frame:center()
+    Frame:makePopup()
+    Frame:create()
+    
+    CBPositions = dcombobox(2, Frame)
+    CBPositions:setPos(20,60)
+    CBPositions:setWidth(100)
+    CBPositions:setText("Select Target")
+    
+    #fill the combobox with labels and data
+    CBPositions:addChoice("Point A",vec(100,100,100))
+    CBPositions:addChoice("Point B",vec(-300,-300,500))
+    CBPositions:addChoice("Point C",vec(0,0,0))
+    CBPositions:addChoice("Point D",vec(1,2,3))
+
+    CBPositions:create()
+}elseif(vguiClk()) {
+    if(vguiClkPanelID() == CBPositions) {
+        #provide the player you wanna retrieve the value from
+        print("Selected option:", CBPositions:getValue(vguiClkPlayer()))
+
+        #using vguiClkValuesTable because getData automatically converts it to a string
+        #vguiClkValuesTable will aways return the data from the player that interacted 
+        #with the element (see vguiClkPlayer())
+        local SelectedLocation = vguiClkValuesTable()["data",vector]
+        print("Data: ", SelectedLocation)
+    }
+}
+```
