@@ -2,7 +2,7 @@
 
 <ul>
 <li><a href="#dcombobox">DCombobox</a></li>
-<li><a href="#dtextentry">DTextentry [WIP]</a></li>
+<li><a href="#dtextentry">DTextentry</a></li>
 <li><a href="#dspawnicon">DSpawnicon [WIP]</a></li>
 <li><a href="#dslider">DSlider [WIP]</a></li>
 <li><a href="#dpropertysheet">DPropertysheet [WIP]</a></li>
@@ -20,6 +20,7 @@
 </ul>
 
 ---
+
 <a name="dcombobox"><h3>DCombobox Example</h3></a>
 ```golo
 @name DCombobox_Example
@@ -55,6 +56,35 @@ if(first()) {
         #with the element (see vguiClkPlayer())
         local SelectedLocation = vguiClkValuesTable()["data",vector]
         print("Data: ", SelectedLocation)
+    }
+}
+```
+
+<a name="dtextentry"><h3>DTextEntry Example</h3></a>
+```golo
+@name DTextentry_Example
+@persist Frame:dframe EdName:dtextentry BtnPrint:dbutton
+
+if(first()) {
+    runOnVgui(1)
+
+    Frame = dframe(1)
+    Frame:center()
+    Frame:makePopup()
+    Frame:create()
+    
+    EdName = dtextentry(2, Frame)
+    EdName:setPos(20,50)
+    EdName:create()
+    
+    BtnPrint = dbutton(3, Frame)
+    BtnPrint:setPos(20,80)
+    BtnPrint:setText("Print")
+    BtnPrint:create()
+}elseif(vguiClk()){
+    if(vguiClkPanelID() == BtnPrint) {
+        local Text = EdName:getText(vguiClkPlayer())
+        print(format("Hello %s, your message is: %s",vguiClkPlayer():name(), Text))
     }
 }
 ```
