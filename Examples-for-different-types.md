@@ -12,7 +12,6 @@
 <li><a href="#dlabel">DLabel [WIP]</a></li>
 <li><a href="#dimagebutton">DImagebutton [WIP]</a></li>
 <li><a href="#dframe">DFrame [WIP]</a></li>
-<li><a href="#dcombobox">DCombobox [WIP]</a></li>
 <li><a href="#dcolormixer">DColormixer [WIP]</a></li>
 <li><a href="#dcheckboxlabel">DCheckboxlabel [WIP]</a></li>
 <li><a href="#dcheckbox">DCheckbox [WIP]</a></li>
