@@ -3,8 +3,9 @@
 <ul>
 <li><a href="#dcombobox">DCombobox</a></li>
 <li><a href="#dtextentry">DTextentry</a></li>
-<li><a href="#dspawnicon">DSpawnicon [WIP]</a></li>
 <li><a href="#dslider">DSlider</a></li>
+<li><a href="#dbutton">DButton</a></li>
+<li><a href="#dspawnicon">DSpawnicon [WIP]</a></li>
 <li><a href="#dpropertysheet">DPropertysheet [WIP]</a></li>
 <li><a href="#dpanel">DPanel [WIP]</a></li>
 <li><a href="#dmodelpanel">DModelpanel [WIP]</a></li>
@@ -15,7 +16,6 @@
 <li><a href="#dcolormixer">DColormixer [WIP]</a></li>
 <li><a href="#dcheckboxlabel">DCheckboxlabel [WIP]</a></li>
 <li><a href="#dcheckbox">DCheckbox [WIP]</a></li>
-<li><a href="#dbutton">DButton</a></li>
 </ul>
 
 ---
