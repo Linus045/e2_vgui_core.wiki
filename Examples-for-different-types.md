@@ -15,7 +15,7 @@
 <li><a href="#dcolormixer">DColormixer [WIP]</a></li>
 <li><a href="#dcheckboxlabel">DCheckboxlabel [WIP]</a></li>
 <li><a href="#dcheckbox">DCheckbox [WIP]</a></li>
-<li><a href="#dbutton">DButton [WIP]</a></li>
+<li><a href="#dbutton">DButton</a></li>
 </ul>
 
 ---
@@ -121,6 +121,30 @@ if(first()) {
         print("Spawning")
         local Distance = SlDistance:getValue(vguiClkPlayer())
         propSpawn("models/props_borealis/bluebarrel001.mdl", entity():toWorld(vec(0,0,Distance)), ang(), 1)
+    }
+}
+```
+
+<a name="dbutton"><h3>DButton Example</h3></a>
+```golo
+@name DButton_Example
+@persist Frame:dframe Btn:dbutton
+
+if(first()) {
+    runOnVgui(1)
+
+    Frame = dframe(1)
+    Frame:center()
+    Frame:makePopup()
+    Frame:create()
+    
+    Btn = dbutton(2, Frame)
+    Btn:setPos(50,50)
+    Btn:setText("Click me!")
+    Btn:create()
+}elseif(vguiClk()){
+    if(vguiClkPanelID() == Btn) {
+        print("Button clicked!")
     }
 }
 ```
