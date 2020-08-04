@@ -5,8 +5,8 @@
 <li><a href="#dtextentry">DTextentry</a></li>
 <li><a href="#dslider">DSlider</a></li>
 <li><a href="#dbutton">DButton</a></li>
+<li><a href="#dpropertysheet">DPropertysheet</a></li>
 <li><a href="#dspawnicon">DSpawnicon [WIP]</a></li>
-<li><a href="#dpropertysheet">DPropertysheet [WIP]</a></li>
 <li><a href="#dpanel">DPanel [WIP]</a></li>
 <li><a href="#dmodelpanel">DModelpanel [WIP]</a></li>
 <li><a href="#dlistview">DListview [WIP]</a></li>
@@ -146,5 +146,50 @@ if(first()) {
     if(vguiClkPanelID() == Btn) {
         print("Button clicked!")
     }
+}
+```
+
+<a name="dpropertysheet"><h3>DPropertySheet Example</h3></a>
+```golo
+@name DPropertySheet_Example
+@persist Frame:dframe [PnlServerInfo PnlOwnerInfo]:dpanel PS:dpropertysheet L:dlabel 
+ 
+if(first()){
+    Frame = dframe(1)
+    Frame:setTitle("")
+    Frame:setSize(500,530)
+    Frame:center()
+    Frame:makePopup()
+    Frame:create()
+ 
+    #create 2 panels which will represent a tab for the propertySheet
+    PnlServerInfo = dpanel(2)
+    PnlServerInfo:create()
+
+    PnlOwnerInfo = dpanel(3)
+    PnlOwnerInfo:create()
+ 
+    #create the propertysheet and add the 2 tab panels
+    PS = dpropertysheet(4, Frame)
+    PS:addSheet("Server Information",PnlServerInfo,"icon16/box.png")
+    PS:addSheet("Owner Information ",PnlOwnerInfo,"icon16/tick.png")
+    PS:dock(_DOCK_FILL)
+    PS:create()
+ 
+    #create label and parent to server tab
+    L = dlabel(5, PnlServerInfo) 
+    L:setText("Server Name: " + hostname())
+    L:setTextColor(vec(0,0,0))
+    L:setWidth(200)
+    L:setPos(20,20)
+    L:create()
+ 
+    #create label and parent to owner info tab
+    L = dlabel(6, PnlOwnerInfo) 
+    L:setText("Health: " + owner():health())
+    L:setTextColor(vec(0,0,0))
+    L:setWidth(200)
+    L:setPos(20,20)
+    L:create()
 }
 ```
