@@ -430,6 +430,7 @@ Dframe:modify()
 |xdl:setDrawOutlinedRect(xv4)|Draws an outlined rect around the text with the given color.|
 |xdl:setAutoStretchVertical(n)|Automatically adjusts the height of the label dependent of the height of the text inside of it.|
 |xdl:setWrap(n)|Sets whether text wrapping should be enabled or disabled on label. Use DLabel:SetAutoStretchVertical to automatically correct vertical size.|
+|xdl:sizeToContents()|Resizes the panel so that its width and height fit all of the content inside. Note: Will cause weird results when wrapping (see xdl:setWrap) is enabled .|
 |xdl:getColor(e)|Returns the text color.|
 |xdl:getColor4(e)|Returns the text color.|
 |xdl:getText(e)|Returns the text of the Label.|
@@ -542,6 +543,8 @@ Dframe:modify()
 |xdf:makePopup()|Makes the frame pop up after using DFrame:create(). See enableMouseInput() and enableKeyboardInput().|
 |xdf:enableMouseInput(n)|Enables the mouse input after using DFrame:create().|
 |xdf:enableKeyboardInput(n)|Enables the keyboard input after using DFrame:create().|
+|xdf:linkToVehicle(e)|Links the frame to a vehicle entity. When linked, the frame will automatically open and close (uses setVisible() internally) when entering or leaving the vehicle.  setDeleteOnClose(0) is recommended.|
+|xdf:removeLinkFromVehicle()|Removes the link the vehicle entity.|
 |xdf:setPos(nn)|Sets the position.|
 |xdf:setPos(xv2)|Sets the position.|
 |xdf:getPos(e)|Returns the position.|
