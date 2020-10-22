@@ -6,10 +6,10 @@
 <li><a href="#dslider">DSlider</a></li>
 <li><a href="#dbutton">DButton</a></li>
 <li><a href="#dpropertysheet">DPropertysheet</a></li>
+<li><a href="#dlistview">DListview</a></li>
 <li><a href="#dspawnicon">DSpawnicon [WIP]</a></li>
 <li><a href="#dpanel">DPanel [WIP]</a></li>
 <li><a href="#dmodelpanel">DModelpanel [WIP]</a></li>
-<li><a href="#dlistview">DListview [WIP]</a></li>
 <li><a href="#dlabel">DLabel [WIP]</a></li>
 <li><a href="#dimagebutton">DImagebutton [WIP]</a></li>
 <li><a href="#dframe">DFrame [WIP]</a></li>
@@ -191,5 +191,65 @@ if(first()){
     L:setWidth(200)
     L:setPos(20,20)
     L:create()
+}
+```
+
+
+<a name="dlistview"><h3>DListview Example</h3></a>
+```golo
+@name DListview_Example
+@persist Frame:dframe DListview:dlistview 
+@persist [BtnPrint BtnAdd]:dbutton
+
+if(first()) {
+    runOnVgui(1)
+
+    Frame = dframe(1)
+    Frame:setPos(80,200)
+    Frame:setSize(500, 300)
+    Frame:setSizable(1)
+    Frame:makePopup()
+    #enableKeyboardInput() needs to be called after makePopup()
+    Frame:enableKeyboardInput(0) 
+    Frame:create()
+    
+    DListview = dlistview(2, Frame)
+    DListview:dock(_DOCK_FILL)
+    DListview:addColumn("Second Column (Position)", 200)
+    DListview:addColumn("Third Column (Time)")
+    DListview:addColumn("First Column (Name)",0,1)
+    #uncomment to use multiselect
+    #DListview:setMultiSelect(1)
+    DListview:create()
+    
+    BtnAdd = dbutton(3, Frame)
+    BtnAdd:dock(_DOCK_BOTTOM)
+    BtnAdd:setText("Add record")
+    BtnAdd:create()
+
+    BtnPrint = dbutton(4, Frame)
+    BtnPrint:dock(_DOCK_BOTTOM)
+    BtnPrint:setText("Print selected entry")
+    BtnPrint:create()
+}elseif(vguiClk()){
+    if(vguiClkPanelID() == DListview) {
+        #gets triggered when a player selects an entry in the listview
+        #print("Received selection update from " + vguiClkPlayer():name())
+        #print("Selected Data: ")
+        #print("--------------")
+        #printTable(vguiClkValuesTable())
+        #print("--------------")
+    }elseif(vguiClkPanelID() == BtnPrint) {
+        print("Spawning")
+        #retrieves the last selected value of dlistview from the specified player
+        local SelectedLines = DListview:getValues(vguiClkPlayer())
+        printTable(SelectedLines)
+    }elseif(vguiClkPanelID() == BtnAdd) {
+        DListview:addLine(vguiClkPlayer():name(), 
+            round(vguiClkPlayer():pos()):toString(), round(curtime()))
+        #Sort by time-column after adding line
+        DListview:sortByColumn(3, 1)
+        DListview:modify()
+    }
 }
 ```
