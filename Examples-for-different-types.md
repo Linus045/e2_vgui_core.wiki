@@ -7,8 +7,8 @@
 <li><a href="#dbutton">DButton</a></li>
 <li><a href="#dpropertysheet">DPropertysheet</a></li>
 <li><a href="#dlistview">DListview</a></li>
+<li><a href="#dpanel">DPanel</a></li>
 <li><a href="#dspawnicon">DSpawnicon [WIP]</a></li>
-<li><a href="#dpanel">DPanel [WIP]</a></li>
 <li><a href="#dmodelpanel">DModelpanel [WIP]</a></li>
 <li><a href="#dlabel">DLabel [WIP]</a></li>
 <li><a href="#dimagebutton">DImagebutton [WIP]</a></li>
@@ -251,5 +251,78 @@ if(first()) {
         DListview:sortByColumn(3, 1)
         DListview:modify()
     }
+}
+```
+
+
+<a name="dpanel"><h3>DPanel Example</h3></a>
+```golo
+@name DPanel_Example
+@persist Frame:dframe [PnlFill PnlLeft PnlTop PnlRight PnlBottom]:dpanel
+#@persist Frame2:dframe [PnlArray]:array
+
+if(first()) {
+    #No need for runOnVgui(1) since there are no elements to interact with
+
+    Frame = dframe(1)
+    Frame:center()
+    Frame:setSize(500, 500)
+    Frame:makePopup()
+    Frame:create()
+    
+    #The order in which you set the docking determines 
+    #how it appears in the frame
+    PnlFill = dpanel(2, Frame)
+    PnlFill:setColor(randvec(0,255))
+    PnlFill:dock(_DOCK_FILL)
+    PnlFill:create()
+
+    PnlLeft = dpanel(3, Frame)
+    PnlLeft:setColor(randvec(0,255))
+    PnlLeft:dock(_DOCK_LEFT)
+    PnlLeft:create()
+
+    PnlTop = dpanel(4, Frame)
+    PnlTop:setColor(randvec(0,255))
+    PnlTop:dock(_DOCK_TOP)
+    PnlTop:create()
+
+    PnlRight = dpanel(5, Frame)
+    PnlRight:setColor(randvec(0,255))
+    PnlRight:dock(_DOCK_RIGHT)
+    PnlRight:create()
+
+    PnlBottom = dpanel(6, Frame)
+    PnlBottom:setColor(randvec(0,255))
+    PnlBottom:dock(_DOCK_BOTTOM)
+    PnlBottom:create()
+
+    
+
+
+    #The following example serves no purpose, its just to make clear that docking types are simple numbers
+    #uncomment second @persist line at the beginning of the file
+
+    #Frame2 = dframe(10)
+    #Frame2:center()
+    #Frame2:setSize(500, 500)
+    #Frame2:makePopup()
+    #Frame2:create()
+    
+    #Since docking constants are just numbers, we can use a for loop 
+    #to simplify this example
+    #print(_DOCK_FILL)  #1
+    #print(_DOCK_LEFT)  #2
+    #print(_DOCK_TOP)   #3
+    #print(_DOCK_RIGHT) #4
+    #print(_DOCK_BOTTOM)#5
+    
+    #for(I=1, 5) {
+    #    Pnl = dpanel(10 + I, Frame2)
+    #    Pnl:setColor(randvec(0,255))
+    #    Pnl:dock(I)
+    #    Pnl:create()    
+    #    PnlArray[I, dpanel] = Pnl
+    #}
 }
 ```
