@@ -112,6 +112,8 @@ Dframe:modify()
 |---|---|
 |xdt:setText(s)|Sets the text of the textentry.|
 |xdt:getText(e)|Returns the text of the textentry.|
+|xdt:setNumeric(n)|Sets whether the TextEntry is numeric or not. If the TextEntry is numeric, then the user will not be able to type anything except the following characters: 1234567890.-|
+|xdt:getNumeric(e)|Returns whether the TextEntry is numeric.|
 |xdt:setPos(nn)|Sets the position.|
 |xdt:setPos(xv2)|Sets the position.|
 |xdt:getPos(e)|Returns the position.|
@@ -128,6 +130,8 @@ Dframe:modify()
 |xdt:dock(n)|Sets the docking mode. See _DOCK_* constants.|
 |xdt:dockMargin(nnnn)|Sets the margin when docked.|
 |xdt:dockPadding(nnnn)|Sets the padding when docked.|
+|xdt:setNoClipping(n)|Sets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
+|xdt:getNoClipping(e)|Gets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
 |xdt:create()|Creates the element for every player in the player list.|
 |xdt:create(r)|Creates the element for every player in the provided list|
 |xdt:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
@@ -140,6 +144,11 @@ Dframe:modify()
 |xdt:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
 |xdt:getPlayers()|Retrieve the current player list of this element.|
 |xdt:setPlayers(r)|Sets the player list for this element.|
+|xdt:isValid()|Returns whether or not the element is valid. Elements that were not created by the element's constructor, such as persist variables that have not been assigned to, and table lookups that are not present, are not valid and do not perform any action when modified.|
+|xdt:alignTop(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdt:alignBottom(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdt:alignLeft(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdt:alignRight(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
 
 
 <a name="dspawnicon"><h3>dspawnicon(xdi)</h3></a>
@@ -166,6 +175,8 @@ Dframe:modify()
 |xdi:dock(n)|Sets the docking mode. See _DOCK_* constants.|
 |xdi:dockMargin(nnnn)|Sets the margin when docked.|
 |xdi:dockPadding(nnnn)|Sets the padding when docked.|
+|xdi:setNoClipping(n)|Sets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
+|xdi:getNoClipping(e)|Gets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
 |xdi:create()|Creates the element for every player in the player list.|
 |xdi:create(r)|Creates the element for every player in the provided list|
 |xdi:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
@@ -178,6 +189,11 @@ Dframe:modify()
 |xdi:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
 |xdi:getPlayers()|Retrieve the current player list of this element.|
 |xdi:setPlayers(r)|Sets the player list for this element.|
+|xdi:isValid()|Returns whether or not the element is valid. Elements that were not created by the element's constructor, such as persist variables that have not been assigned to, and table lookups that are not present, are not valid and do not perform any action when modified.|
+|xdi:alignTop(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdi:alignBottom(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdi:alignLeft(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdi:alignRight(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
 
 
 <a name="dslider"><h3>dslider(xds)</h3></a>
@@ -216,6 +232,8 @@ Dframe:modify()
 |xds:dock(n)|Sets the docking mode. See _DOCK_* constants.|
 |xds:dockMargin(nnnn)|Sets the margin when docked.|
 |xds:dockPadding(nnnn)|Sets the padding when docked.|
+|xds:setNoClipping(n)|Sets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
+|xds:getNoClipping(e)|Gets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
 |xds:create()|Creates the element for every player in the player list.|
 |xds:create(r)|Creates the element for every player in the provided list|
 |xds:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
@@ -228,6 +246,11 @@ Dframe:modify()
 |xds:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
 |xds:getPlayers()|Retrieve the current player list of this element.|
 |xds:setPlayers(r)|Sets the player list for this element.|
+|xds:isValid()|Returns whether or not the element is valid. Elements that were not created by the element's constructor, such as persist variables that have not been assigned to, and table lookups that are not present, are not valid and do not perform any action when modified.|
+|xds:alignTop(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xds:alignBottom(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xds:alignLeft(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xds:alignRight(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
 
 
 <a name="dpropertysheet"><h3>dpropertysheet(xdo)</h3></a>
@@ -260,6 +283,8 @@ Dframe:modify()
 |xdo:dock(n)|Sets the docking mode. See _DOCK_* constants.|
 |xdo:dockMargin(nnnn)|Sets the margin when docked.|
 |xdo:dockPadding(nnnn)|Sets the padding when docked.|
+|xdo:setNoClipping(n)|Sets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
+|xdo:getNoClipping(e)|Gets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
 |xdo:create()|Creates the element for every player in the player list.|
 |xdo:create(r)|Creates the element for every player in the provided list|
 |xdo:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
@@ -272,6 +297,11 @@ Dframe:modify()
 |xdo:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
 |xdo:getPlayers()|Retrieve the current player list of this element.|
 |xdo:setPlayers(r)|Sets the player list for this element.|
+|xdo:isValid()|Returns whether or not the element is valid. Elements that were not created by the element's constructor, such as persist variables that have not been assigned to, and table lookups that are not present, are not valid and do not perform any action when modified.|
+|xdo:alignTop(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdo:alignBottom(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdo:alignLeft(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdo:alignRight(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
 
 
 <a name="dpanel"><h3>dpanel(xdp)</h3></a>
@@ -302,6 +332,8 @@ Dframe:modify()
 |xdp:dock(n)|Sets the docking mode. See _DOCK_* constants.|
 |xdp:dockMargin(nnnn)|Sets the margin when docked.|
 |xdp:dockPadding(nnnn)|Sets the padding when docked.|
+|xdp:setNoClipping(n)|Sets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
+|xdp:getNoClipping(e)|Gets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
 |xdp:create()|Creates the element for every player in the player list.|
 |xdp:create(r)|Creates the element for every player in the provided list|
 |xdp:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
@@ -314,6 +346,11 @@ Dframe:modify()
 |xdp:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
 |xdp:getPlayers()|Retrieve the current player list of this element.|
 |xdp:setPlayers(r)|Sets the player list for this element.|
+|xdp:isValid()|Returns whether or not the element is valid. Elements that were not created by the element's constructor, such as persist variables that have not been assigned to, and table lookups that are not present, are not valid and do not perform any action when modified.|
+|xdp:alignTop(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdp:alignBottom(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdp:alignLeft(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdp:alignRight(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
 
 
 <a name="dmodelpanel"><h3>dmodelpanel(xdk)</h3></a>
@@ -356,6 +393,8 @@ Dframe:modify()
 |xdk:dock(n)|Sets the docking mode. See _DOCK_* constants.|
 |xdk:dockMargin(nnnn)|Sets the margin when docked.|
 |xdk:dockPadding(nnnn)|Sets the padding when docked.|
+|xdk:setNoClipping(n)|Sets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
+|xdk:getNoClipping(e)|Gets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
 |xdk:create()|Creates the element for every player in the player list.|
 |xdk:create(r)|Creates the element for every player in the provided list|
 |xdk:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
@@ -368,6 +407,11 @@ Dframe:modify()
 |xdk:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
 |xdk:getPlayers()|Retrieve the current player list of this element.|
 |xdk:setPlayers(r)|Sets the player list for this element.|
+|xdk:isValid()|Returns whether or not the element is valid. Elements that were not created by the element's constructor, such as persist variables that have not been assigned to, and table lookups that are not present, are not valid and do not perform any action when modified.|
+|xdk:alignTop(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdk:alignBottom(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdk:alignLeft(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdk:alignRight(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
 
 
 <a name="dlistview"><h3>dlistview(xdv)</h3></a>
@@ -400,6 +444,8 @@ Dframe:modify()
 |xdv:dock(n)|Sets the docking mode. See _DOCK_* constants.|
 |xdv:dockMargin(nnnn)|Sets the margin when docked.|
 |xdv:dockPadding(nnnn)|Sets the padding when docked.|
+|xdv:setNoClipping(n)|Sets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
+|xdv:getNoClipping(e)|Gets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
 |xdv:create()|Creates the element for every player in the player list.|
 |xdv:create(r)|Creates the element for every player in the provided list|
 |xdv:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
@@ -412,6 +458,11 @@ Dframe:modify()
 |xdv:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
 |xdv:getPlayers()|Retrieve the current player list of this element.|
 |xdv:setPlayers(r)|Sets the player list for this element.|
+|xdv:isValid()|Returns whether or not the element is valid. Elements that were not created by the element's constructor, such as persist variables that have not been assigned to, and table lookups that are not present, are not valid and do not perform any action when modified.|
+|xdv:alignTop(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdv:alignBottom(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdv:alignLeft(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdv:alignRight(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
 
 
 <a name="dlabel"><h3>dlabel(xdl)</h3></a>
@@ -450,6 +501,8 @@ Dframe:modify()
 |xdl:dock(n)|Sets the docking mode. See _DOCK_* constants.|
 |xdl:dockMargin(nnnn)|Sets the margin when docked.|
 |xdl:dockPadding(nnnn)|Sets the padding when docked.|
+|xdl:setNoClipping(n)|Sets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
+|xdl:getNoClipping(e)|Gets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
 |xdl:create()|Creates the element for every player in the player list.|
 |xdl:create(r)|Creates the element for every player in the provided list|
 |xdl:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
@@ -462,6 +515,13 @@ Dframe:modify()
 |xdl:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
 |xdl:getPlayers()|Retrieve the current player list of this element.|
 |xdl:setPlayers(r)|Sets the player list for this element.|
+|xdl:isValid()|Returns whether or not the element is valid. Elements that were not created by the element's constructor, such as persist variables that have not been assigned to, and table lookups that are not present, are not valid and do not perform any action when modified.|
+|xdl:alignTop(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdl:alignBottom(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdl:alignLeft(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdl:alignRight(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdl:setNoClipping(n)|Sets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
+|xdl:getNoClipping(e)|Gets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
 
 
 <a name="dimagebutton"><h3>dimagebutton(xib)</h3></a>
@@ -504,6 +564,8 @@ Dframe:modify()
 |xib:dock(n)|Sets the docking mode. See _DOCK_* constants.|
 |xib:dockMargin(nnnn)|Sets the margin when docked.|
 |xib:dockPadding(nnnn)|Sets the padding when docked.|
+|xib:setNoClipping(n)|Sets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
+|xib:getNoClipping(e)|Gets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
 |xib:create()|Creates the element for every player in the player list.|
 |xib:create(r)|Creates the element for every player in the provided list|
 |xib:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
@@ -516,6 +578,11 @@ Dframe:modify()
 |xib:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
 |xib:getPlayers()|Retrieve the current player list of this element.|
 |xib:setPlayers(r)|Sets the player list for this element.|
+|xib:isValid()|Returns whether or not the element is valid. Elements that were not created by the element's constructor, such as persist variables that have not been assigned to, and table lookups that are not present, are not valid and do not perform any action when modified.|
+|xib:alignTop(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xib:alignBottom(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xib:alignLeft(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xib:alignRight(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
 
 
 <a name="dframe"><h3>dframe(xdf)</h3></a>
@@ -532,12 +599,16 @@ Dframe:modify()
 |xdf:setBackgroundBlur(n)|Blurs background behind the frame.|
 |xdf:setIcon(s)|The image file to use, relative to '/materials/' Icon names can be found here: http://wiki.garrysmod.com/page/Silkicons  Note: use \"icon16/<Icon-name>.png\" as material name for icons. E.g. \"icon16/accept.png\"|
 |xdf:setSizable(n)|Makes the frame resizable.|
+|xdf:setMinWidth(n)|Sets the frame's minimum width that it can be resized to. Only has an effect when sizable is also enabled.|
+|xdf:setMinHeight(n)|Sets the frame's minimum height that it can be resized to. Only has an effect when sizable is also enabled.|
 |xdf:showCloseButton(n)|Shows or hides the close button.|
 |xdf:setDeleteOnClose(n)|Removes the frame when the close button is pressed or simply hides it (setVisible(0)).|
 |xdf:getColor(e)|Returns the color of the frame.|
 |xdf:getColor4(e)|Returns the color of the frame.|
 |xdf:getTitle(e)|Returns the title of the frame|
 |xdf:getSizable(e)|Returns if the frame is resizable.|
+|xdf:getMinWidth(e)|Returns the frame's minimum width.|
+|xdf:getMinHeight(e)|Returns the frame's minimum height.|
 |xdf:getShowCloseButton(e)|Returns if the close button is visible.|
 |xdf:getDeleteOnClose(e)|Returns if the frame gets removed on close.|
 |xdf:makePopup()|Makes the frame pop up after using DFrame:create(). See enableMouseInput() and enableKeyboardInput().|
@@ -561,6 +632,8 @@ Dframe:modify()
 |xdf:dock(n)|Sets the docking mode. See _DOCK_* constants.|
 |xdf:dockMargin(nnnn)|Sets the margin when docked.|
 |xdf:dockPadding(nnnn)|Sets the padding when docked.|
+|xdf:setNoClipping(n)|Sets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
+|xdf:getNoClipping(e)|Gets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
 |xdf:create()|Creates the element for every player in the player list.|
 |xdf:create(r)|Creates the element for every player in the provided list|
 |xdf:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
@@ -573,6 +646,11 @@ Dframe:modify()
 |xdf:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
 |xdf:getPlayers()|Retrieve the current player list of this element.|
 |xdf:setPlayers(r)|Sets the player list for this element.|
+|xdf:isValid()|Returns whether or not the element is valid. Elements that were not created by the element's constructor, such as persist variables that have not been assigned to, and table lookups that are not present, are not valid and do not perform any action when modified.|
+|xdf:alignTop(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdf:alignBottom(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdf:alignLeft(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdf:alignRight(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
 
 
 <a name="dcombobox"><h3>dcombobox(xcb)</h3></a>
@@ -610,6 +688,8 @@ Dframe:modify()
 |xcb:dock(n)|Sets the docking mode. See _DOCK_* constants.|
 |xcb:dockMargin(nnnn)|Sets the margin when docked.|
 |xcb:dockPadding(nnnn)|Sets the padding when docked.|
+|xcb:setNoClipping(n)|Sets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
+|xcb:getNoClipping(e)|Gets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
 |xcb:create()|Creates the element for every player in the player list.|
 |xcb:create(r)|Creates the element for every player in the provided list|
 |xcb:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
@@ -622,6 +702,11 @@ Dframe:modify()
 |xcb:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
 |xcb:getPlayers()|Retrieve the current player list of this element.|
 |xcb:setPlayers(r)|Sets the player list for this element.|
+|xcb:isValid()|Returns whether or not the element is valid. Elements that were not created by the element's constructor, such as persist variables that have not been assigned to, and table lookups that are not present, are not valid and do not perform any action when modified.|
+|xcb:alignTop(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xcb:alignBottom(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xcb:alignLeft(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xcb:alignRight(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
 
 
 <a name="dcolormixer"><h3>dcolormixer(xde)</h3></a>
@@ -655,6 +740,8 @@ Dframe:modify()
 |xde:dock(n)|Sets the docking mode. See _DOCK_* constants.|
 |xde:dockMargin(nnnn)|Sets the margin when docked.|
 |xde:dockPadding(nnnn)|Sets the padding when docked.|
+|xde:setNoClipping(n)|Sets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
+|xde:getNoClipping(e)|Gets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
 |xde:create()|Creates the element for every player in the player list.|
 |xde:create(r)|Creates the element for every player in the provided list|
 |xde:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
@@ -667,6 +754,11 @@ Dframe:modify()
 |xde:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
 |xde:getPlayers()|Retrieve the current player list of this element.|
 |xde:setPlayers(r)|Sets the player list for this element.|
+|xde:isValid()|Returns whether or not the element is valid. Elements that were not created by the element's constructor, such as persist variables that have not been assigned to, and table lookups that are not present, are not valid and do not perform any action when modified.|
+|xde:alignTop(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xde:alignBottom(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xde:alignLeft(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xde:alignRight(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
 
 
 <a name="dcheckboxlabel"><h3>dcheckboxlabel(xbl)</h3></a>
@@ -707,6 +799,11 @@ Dframe:modify()
 |xbl:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
 |xbl:getPlayers()|Retrieve the current player list of this element.|
 |xbl:setPlayers(r)|Sets the player list for this element.|
+|xbl:isValid()|Returns whether or not the element is valid. Elements that were not created by the element's constructor, such as persist variables that have not been assigned to, and table lookups that are not present, are not valid and do not perform any action when modified.|
+|xbl:alignTop(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xbl:alignBottom(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xbl:alignLeft(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xbl:alignRight(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
 
 
 <a name="dcheckbox"><h3>dcheckbox(xdc)</h3></a>
@@ -731,6 +828,8 @@ Dframe:modify()
 |xdc:dock(n)|Sets the docking mode. See _DOCK_* constants.|
 |xdc:dockMargin(nnnn)|Sets the margin when docked.|
 |xdc:dockPadding(nnnn)|Sets the padding when docked.|
+|xdc:setNoClipping(n)|Sets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
+|xdc:getNoClipping(e)|Gets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
 |xdc:create()|Creates the element for every player in the player list.|
 |xdc:create(r)|Creates the element for every player in the provided list|
 |xdc:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
@@ -743,6 +842,11 @@ Dframe:modify()
 |xdc:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
 |xdc:getPlayers()|Retrieve the current player list of this element.|
 |xdc:setPlayers(r)|Sets the player list for this element.|
+|xdc:isValid()|Returns whether or not the element is valid. Elements that were not created by the element's constructor, such as persist variables that have not been assigned to, and table lookups that are not present, are not valid and do not perform any action when modified.|
+|xdc:alignTop(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdc:alignBottom(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdc:alignLeft(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdc:alignRight(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
 
 
 <a name="dbutton"><h3>dbutton(xdb)</h3></a>
@@ -782,6 +886,8 @@ Dframe:modify()
 |xdb:dock(n)|Sets the docking mode. See _DOCK_* constants.|
 |xdb:dockMargin(nnnn)|Sets the margin when docked.|
 |xdb:dockPadding(nnnn)|Sets the padding when docked.|
+|xdb:setNoClipping(n)|Sets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
+|xdb:getNoClipping(e)|Gets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
 |xdb:create()|Creates the element for every player in the player list.|
 |xdb:create(r)|Creates the element for every player in the provided list|
 |xdb:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
@@ -794,6 +900,11 @@ Dframe:modify()
 |xdb:removeAll()|Removes this element from all players in the player list and clears the element's player list.|
 |xdb:getPlayers()|Retrieve the current player list of this element.|
 |xdb:setPlayers(r)|Sets the player list for this element.|
+|xdb:isValid()|Returns whether or not the element is valid. Elements that were not created by the element's constructor, such as persist variables that have not been assigned to, and table lookups that are not present, are not valid and do not perform any action when modified.|
+|xdb:alignTop(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdb:alignBottom(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdb:alignLeft(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
+|xdb:alignRight(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
 
 <a name="MissingE2Functions"><h3>Missing Descriptions [Work in Progress]</h3></a>
 These are E2 functions that are still missing a description.
