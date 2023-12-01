@@ -109,6 +109,40 @@ if(first()) {
 ```
 
 <a name="dtextentry"><h3>DTextEntry Example</h3></a>
+<details>
+    <summary>[WIP] Using the new event system</summary>
+
+```golo
+@name DTextentry_Example
+@persist Frame:dframe EdName:dtextentry BtnPrint:dbutton
+
+if(first()) {
+    Frame = dframe(1)
+    Frame:center()
+    Frame:makePopup()
+    Frame:create()
+    
+    EdName = dtextentry(2, Frame)
+    EdName:setPos(20,50)
+    EdName:create()
+    
+    BtnPrint = dbutton(3, Frame)
+    BtnPrint:setPos(20,80)
+    BtnPrint:setText("Print")
+    BtnPrint:create()
+}
+
+event vguiClk(Player:entity, ID:number, Values:table) {
+    printTable(Values)
+    if(ID == BtnPrint:id()) {
+        local Text = EdName:getText(Player)
+        print(format("Hello %s, your message is: %s",Player:name(), Text))
+    }
+}
+```
+
+</details>
+
 ```golo
 @name DTextentry_Example
 @persist Frame:dframe EdName:dtextentry BtnPrint:dbutton
@@ -139,6 +173,47 @@ if(first()) {
 
 
 <a name="dslider"><h3>DSlider Example</h3></a>
+
+<details>
+    <summary>[WIP] Using the new event system</summary>
+
+```
+@name DSlider_Example
+@persist Frame:dframe SlDistance:dslider BtnSpawn:dbutton
+
+if(first()) {
+    Frame = dframe(1)
+    Frame:setPos(80,200)
+    Frame:setSize(300, 110)
+    Frame:makePopup()
+    Frame:create()
+    
+    SlDistance = dslider(2, Frame)
+    SlDistance:setPos(20,50)
+    SlDistance:setMin(0)
+    SlDistance:setMax(200)
+    SlDistance:setValue(30)
+    SlDistance:setDecimals(0)
+    SlDistance:setWidth(280)
+    SlDistance:create()
+    
+    BtnSpawn = dbutton(3, Frame)
+    BtnSpawn:setPos(20,80)
+    BtnSpawn:setText("Spawn")
+    BtnSpawn:create()
+}
+
+event vguiClk(Player:entity, ID:number, Values:table) {
+    printTable(Values)
+    if(ID == BtnSpawn:id()) {
+        print("Spawning")
+        local Distance = SlDistance:getValue(Player)
+        propSpawn("models/props_borealis/bluebarrel001.mdl", entity():toWorld(vec(0,0,Distance)), ang(), 1)
+    }
+}
+```
+</details>
+
 ```golo
 @name DSlider_Example
 @persist Frame:dframe SlDistance:dslider BtnSpawn:dbutton
@@ -175,6 +250,34 @@ if(first()) {
 ```
 
 <a name="dbutton"><h3>DButton Example</h3></a>
+<details>
+    <summary>[WIP] Using the new event system</summary>
+
+```
+@name DButton_Example
+@persist Frame:dframe Btn:dbutton
+
+if(first()) {
+    Frame = dframe(1)
+    Frame:center()
+    Frame:makePopup()
+    Frame:create()
+    
+    Btn = dbutton(2, Frame)
+    Btn:setPos(50,50)
+    Btn:setText("Click me!")
+    Btn:create()
+}
+
+event vguiClk(Player:entity, ID:number, Values:table) {
+    if(ID == Btn:id()) {
+        print("Button clicked!")
+    }
+}
+```
+</details>
+
+
 ```golo
 @name DButton_Example
 @persist Frame:dframe Btn:dbutton
@@ -245,6 +348,70 @@ if(first()){
 
 
 <a name="dlistview"><h3>DListview Example</h3></a>
+<details>
+    <summary>[WIP] Using the new event system</summary>
+
+
+```golo
+@name DListview_Example
+@persist Frame:dframe DListview:dlistview 
+@persist [BtnPrint BtnAdd]:dbutton
+
+if(first()) {
+    Frame = dframe(1)
+    Frame:setPos(80,200)
+    Frame:setSize(500, 300)
+    Frame:setSizable(1)
+    Frame:makePopup()
+    #enableKeyboardInput() needs to be called after makePopup()
+    Frame:enableKeyboardInput(0) 
+    Frame:create()
+    
+    DListview = dlistview(2, Frame)
+    DListview:dock(_DOCK_FILL)
+    DListview:addColumn("First Column (Name)")
+    DListview:addColumn("Second Column (Position)", 200)
+    DListview:addColumn("Third Column (Time)")
+    #uncomment to use multiselect
+    DListview:setMultiSelect(1)
+    DListview:create()
+    
+    BtnAdd = dbutton(3, Frame)
+    BtnAdd:dock(_DOCK_BOTTOM)
+    BtnAdd:setText("Add record")
+    BtnAdd:create()
+
+    BtnPrint = dbutton(4, Frame)
+    BtnPrint:dock(_DOCK_BOTTOM)
+    BtnPrint:setText("Print selected entry")
+    BtnPrint:create()
+}
+
+event vguiClk(Player:entity, ID:number, Values:table) {
+    if(ID == DListview:id()) {
+        # gets triggered when a player selects an entry in the listview
+        # print("Received selection update from " + Player:name())
+        # print("Selected Data: ")
+        # print("--------------")
+        # printTable(Values)
+        # print("--------------")
+    }elseif(ID == BtnPrint:id()) {
+        print("Spawning")
+        # retrieves the last selected value of dlistview from the specified player
+        local SelectedLines = DListview:getValues(Player)
+        printTable(SelectedLines)
+    }elseif(ID == BtnAdd:id()) {
+        DListview:addLine(Player:name(),
+            round(Player:pos()):toString(), round(curtime()))
+        # Sort by time-column after adding line
+        DListview:sortByColumn(3, 1)
+        DListview:modify()
+    }
+}
+```
+</details>
+
+
 ```golo
 @name DListview_Example
 @persist Frame:dframe DListview:dlistview 
