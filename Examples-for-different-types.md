@@ -21,6 +21,55 @@
 ---
 
 <a name="dcombobox"><h3>DCombobox Example</h3></a>
+<details>
+    <summary>[WIP] Using the new event system</summary>
+
+```golo
+@name DCombobox_Example
+@persist Frame:dframe CBPositions:dcombobox
+
+if(first()) {
+    Frame = dframe(1)
+    Frame:center()
+    Frame:makePopup()
+    Frame:create()
+    
+    CBPositions = dcombobox(2, Frame)
+    CBPositions:setPos(20,60)
+    CBPositions:setWidth(100)
+    CBPositions:setText("Select Target")
+    
+    #fill the combobox with labels and data
+    CBPositions:addChoice("Point A",vec(100,100,100))
+    CBPositions:addChoice("Point B",vec(-300,-300,500))
+    CBPositions:addChoice("Point C",vec(0,0,0))
+    CBPositions:addChoice("Point D",vec(1,2,3))
+
+    CBPositions:create()
+}
+
+event vguiClk(Player:entity, ID:number, Values:table) {
+    if(ID == CBPositions:id()) {
+        # the vguiClk event will aways return the data from the player that interacted with the element
+        # to get the selected option use
+        print("Selected option:", CBPositions:getValue(Player))
+        # or
+        print("Selected option:", Values["value", string])
+        
+        # to grab the data you can also use CBPositions:getData(Player) however since
+        # it's impossible to have different return types in e2 it will always return the value converted to a string
+        # a better approach is to use the 'Values' table provided by the vguiClk event
+        # here you need to specify the same type you used to create the choice with addChoice(...) above
+        local SelectedLocation = Values["data",vector]
+        print("Data: ", SelectedLocation)
+
+        # to see everything inside 'Values' use:
+        # printTable(Values)
+    }
+}
+```
+</details>
+
 ```golo
 @name DCombobox_Example
 @persist Frame:dframe CBPositions:dcombobox
