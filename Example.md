@@ -9,9 +9,6 @@
 <a name="chat_controlled_panel"><h3>Control panel via chat</h3></a>
 A simple panel you can open and close with a chat command.
 
-<details>
-    <summary>[WIP] Using the new event system</summary>
-
 ```golo
 @persist Frame:dframe
 
@@ -35,9 +32,11 @@ event chat(Player:entity, Message:string, Team:number) {
     }
 }
 ```
-</details>
 
-```
+<details>
+    <summary>(Obsolete) Old way</summary>
+
+```golo
 @persist Frame:dframe
 
 if(first()) {
@@ -60,14 +59,12 @@ if(chatClk()) {
     }
 }
 ```
+</details>
 
 <br />
 
 <a name="button_interaction"><h3>Button Interactions</h3></a>
 A simple menu that shows how to interact with buttons.
-
-<details>
-    <summary>[WIP] Using the new event system</summary>
 
 ```golo
 @persist Main:dframe [Button Button2]:dbutton
@@ -125,10 +122,10 @@ event vguiClk(Player:entity, ID:number, Values:table) {
     }
 }
 ```
-</details>
+<details>
+    <summary>(Obsolete) Old way</summary>
 
-
-```
+```golo
 @persist Main:dframe [Button Button2]:dbutton
 
 
@@ -186,10 +183,11 @@ if(vguiClk()) {
     }
 }
 ```
+</details>
+
 
 <a name="vehicle_controlled_panel"><h3>Link to vehicle</h3></a>
-<details>
-    <summary>[WIP] A simple example using the linkToVehicle() function using the new event system</summary>
+A simple example using the linkToVehicle() function
 
 ```golo
 @name VGUI Vehicle Link
@@ -227,4 +225,3 @@ event vguiClk(Player:entity, ID:number, Values:table) {
     }
 }
 ```
-</details>
