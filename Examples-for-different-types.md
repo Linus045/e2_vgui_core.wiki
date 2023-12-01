@@ -21,8 +21,6 @@
 ---
 
 <a name="dcombobox"><h3>DCombobox Example</h3></a>
-<details>
-    <summary>[WIP] Using the new event system</summary>
 
 ```golo
 @name DCombobox_Example
@@ -68,7 +66,9 @@ event vguiClk(Player:entity, ID:number, Values:table) {
     }
 }
 ```
-</details>
+<details>
+    <summary>(Obsolete) Old way</summary>
+
 
 ```golo
 @name DCombobox_Example
@@ -107,10 +107,9 @@ if(first()) {
     }
 }
 ```
+</details>
 
 <a name="dtextentry"><h3>DTextEntry Example</h3></a>
-<details>
-    <summary>[WIP] Using the new event system</summary>
 
 ```golo
 @name DTextentry_Example
@@ -141,7 +140,9 @@ event vguiClk(Player:entity, ID:number, Values:table) {
 }
 ```
 
-</details>
+<details>
+    <summary>(Obsolete) Old way</summary>
+
 
 ```golo
 @name DTextentry_Example
@@ -170,12 +171,10 @@ if(first()) {
     }
 }
 ```
+</details>
 
 
 <a name="dslider"><h3>DSlider Example</h3></a>
-
-<details>
-    <summary>[WIP] Using the new event system</summary>
 
 ```
 @name DSlider_Example
@@ -212,7 +211,9 @@ event vguiClk(Player:entity, ID:number, Values:table) {
     }
 }
 ```
-</details>
+
+<details>
+    <summary>(Obsolete) Old way</summary>
 
 ```golo
 @name DSlider_Example
@@ -248,10 +249,9 @@ if(first()) {
     }
 }
 ```
+</details>
 
 <a name="dbutton"><h3>DButton Example</h3></a>
-<details>
-    <summary>[WIP] Using the new event system</summary>
 
 ```
 @name DButton_Example
@@ -275,8 +275,8 @@ event vguiClk(Player:entity, ID:number, Values:table) {
     }
 }
 ```
-</details>
-
+<details>
+    <summary>(Obsolete) Old way</summary>
 
 ```golo
 @name DButton_Example
@@ -300,6 +300,7 @@ if(first()) {
     }
 }
 ```
+</details>
 
 <a name="dpropertysheet"><h3>DPropertySheet Example</h3></a>
 ```golo
@@ -348,9 +349,6 @@ if(first()){
 
 
 <a name="dlistview"><h3>DListview Example</h3></a>
-<details>
-    <summary>[WIP] Using the new event system</summary>
-
 
 ```golo
 @name DListview_Example
@@ -409,8 +407,8 @@ event vguiClk(Player:entity, ID:number, Values:table) {
     }
 }
 ```
-</details>
-
+<details>
+    <summary>(Obsolete) Old way</summary>
 
 ```golo
 @name DListview_Example
@@ -469,6 +467,7 @@ if(first()) {
     }
 }
 ```
+</details>
 
 
 <a name="dpanel"><h3>DPanel Example</h3></a>
