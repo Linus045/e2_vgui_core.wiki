@@ -64,13 +64,13 @@ Dframe:modify()
 
 | Function | Description |
 |---|---|
-|runOnVgui(n)|When activated, the E2 will run when a player interacts with the GUI. For example when a button is pressed.|
-|vguiClk()|Returns 1 if the chip is being executed because of an gui event. Returns 0 otherwise. See runOnVgui().|
-|vguiClk(e)|Returns 1 if the chip is being executed because of an gui event by the player E. Returns 0 otherwise. See runOnVgui().|
-|vguiClkPanelID()|Returns the ID of the gui element that triggered the chip's execution. See runOnVgui().|
-|vguiClkPlayer()|Returns the Player that interacted with the gui. See runOnVgui().|
-|vguiClkValues()|Returns information about the gui event. For example if a colorpicker changed it's color, this will return the selected color values. See runOnVgui().|
-|vguiClkValuesTable()|See vguiClkValues. This returns the same data but formatted as a table for easier reading.|
+|runOnVgui(n)|(Deprecated: use vgui event instead) When activated, the E2 will run when a player interacts with the GUI. For example when a button is pressed.|
+|vguiClk()|(Deprecated: use vgui event instead) Returns 1 if the chip is being executed because of an gui event. Returns 0 otherwise. See runOnVgui().|
+|vguiClk(e)|(Deprecated: use vgui event instead) Returns 1 if the chip is being executed because of an gui event by the player E. Returns 0 otherwise. See runOnVgui().|
+|vguiClkPanelID()|(Deprecated: use vgui event instead) Returns the ID of the gui element that triggered the chip's execution. See runOnVgui().|
+|vguiClkPlayer()|(Deprecated: use vgui event instead) Returns the Player that interacted with the gui. See runOnVgui().|
+|vguiClkValues()|(Deprecated: use vgui event instead) Returns information about the gui event. For example if a colorpicker changed it's color, this will return the selected color values. See runOnVgui().|
+|vguiClkValuesTable()|(Deprecated: use vgui event instead) See vguiClkValues. This returns the same data but formatted as a table for easier reading.|
 |vguiCloseAll()|Removes all panels created by this E2 on all players.|
 |vguiCloseOnPlayer(e)|Removes all panels created by this E2 for a given player E.|
 |vguiDefaultPlayers(r)|Defines the default player list that gets used when creating a panel. See addPlayer() and removePlayer() for more info|
@@ -136,6 +136,7 @@ Dframe:modify()
 |xdt:create(r)|Creates the element for every player in the provided list|
 |xdt:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
 |xdt:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdt:id()|Returns the panel's id that was assigned on creation. Returns 0 if panel is invalid (create() was not yet called).|
 |xdt:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
 |xdt:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
 |xdt:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
@@ -181,6 +182,7 @@ Dframe:modify()
 |xdi:create(r)|Creates the element for every player in the provided list|
 |xdi:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
 |xdi:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdi:id()|Returns the panel's id that was assigned on creation. Returns 0 if panel is invalid (create() was not yet called).|
 |xdi:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
 |xdi:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
 |xdi:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
@@ -238,6 +240,7 @@ Dframe:modify()
 |xds:create(r)|Creates the element for every player in the provided list|
 |xds:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
 |xds:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xds:id()|Returns the panel's id that was assigned on creation. Returns 0 if panel is invalid (create() was not yet called).|
 |xds:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
 |xds:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
 |xds:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
@@ -289,6 +292,7 @@ Dframe:modify()
 |xdo:create(r)|Creates the element for every player in the provided list|
 |xdo:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
 |xdo:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdo:id()|Returns the panel's id that was assigned on creation. Returns 0 if panel is invalid (create() was not yet called).|
 |xdo:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
 |xdo:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
 |xdo:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
@@ -338,6 +342,7 @@ Dframe:modify()
 |xdp:create(r)|Creates the element for every player in the provided list|
 |xdp:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
 |xdp:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdp:id()|Returns the panel's id that was assigned on creation. Returns 0 if panel is invalid (create() was not yet called).|
 |xdp:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
 |xdp:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
 |xdp:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
@@ -399,6 +404,7 @@ Dframe:modify()
 |xdk:create(r)|Creates the element for every player in the provided list|
 |xdk:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
 |xdk:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdk:id()|Returns the panel's id that was assigned on creation. Returns 0 if panel is invalid (create() was not yet called).|
 |xdk:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
 |xdk:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
 |xdk:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
@@ -450,6 +456,7 @@ Dframe:modify()
 |xdv:create(r)|Creates the element for every player in the provided list|
 |xdv:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
 |xdv:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdv:id()|Returns the panel's id that was assigned on creation. Returns 0 if panel is invalid (create() was not yet called).|
 |xdv:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
 |xdv:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
 |xdv:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
@@ -507,6 +514,7 @@ Dframe:modify()
 |xdl:create(r)|Creates the element for every player in the provided list|
 |xdl:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
 |xdl:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdl:id()|Returns the panel's id that was assigned on creation. Returns 0 if panel is invalid (create() was not yet called).|
 |xdl:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
 |xdl:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
 |xdl:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
@@ -522,6 +530,7 @@ Dframe:modify()
 |xdl:alignRight(n)|Aligns the panel with the specified offset to it's parent (or screen if it has no parent).|
 |xdl:setNoClipping(n)|Sets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
 |xdl:getNoClipping(e)|Gets whether the element is clipped by its ancestors or not. A value of 1 noclip means that the element is not clipped by its ancestors, and a value of 0 clip means that it is.|
+|xdl:id()|Returns the panel's id that was assigned on creation. Returns 0 if panel is invalid (create() was not yet called).|
 
 
 <a name="dimagebutton"><h3>dimagebutton(xib)</h3></a>
@@ -570,6 +579,7 @@ Dframe:modify()
 |xib:create(r)|Creates the element for every player in the provided list|
 |xib:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
 |xib:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xib:id()|Returns the panel's id that was assigned on creation. Returns 0 if panel is invalid (create() was not yet called).|
 |xib:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
 |xib:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
 |xib:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
@@ -611,9 +621,9 @@ Dframe:modify()
 |xdf:getMinHeight(e)|Returns the frame's minimum height.|
 |xdf:getShowCloseButton(e)|Returns if the close button is visible.|
 |xdf:getDeleteOnClose(e)|Returns if the frame gets removed on close.|
-|xdf:makePopup()|Makes the frame pop up after using DFrame:create(). See enableMouseInput() and enableKeyboardInput().|
-|xdf:enableMouseInput(n)|Enables the mouse input after using DFrame:create().|
-|xdf:enableKeyboardInput(n)|Enables the keyboard input after using DFrame:create().|
+|xdf:makePopup()|Makes the frame pop up after using DFrame:create() so you an interact with it. Also see enableMouseInput() and enableKeyboardInput().|
+|xdf:enableMouseInput(n)|Sets whether the panel should grab mouse focus or not.|
+|xdf:enableKeyboardInput(n)|Sets whether the panel should grab keyboard focus or not.|
 |xdf:linkToVehicle(e)|Links the frame to a vehicle entity. When linked, the frame will automatically open and close (uses setVisible() internally) when entering or leaving the vehicle.  setDeleteOnClose(0) is recommended.|
 |xdf:removeLinkFromVehicle()|Removes the link the vehicle entity.|
 |xdf:setPos(nn)|Sets the position.|
@@ -638,6 +648,7 @@ Dframe:modify()
 |xdf:create(r)|Creates the element for every player in the provided list|
 |xdf:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
 |xdf:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdf:id()|Returns the panel's id that was assigned on creation. Returns 0 if panel is invalid (create() was not yet called).|
 |xdf:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
 |xdf:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
 |xdf:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
@@ -694,6 +705,7 @@ Dframe:modify()
 |xcb:create(r)|Creates the element for every player in the provided list|
 |xcb:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
 |xcb:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xcb:id()|Returns the panel's id that was assigned on creation. Returns 0 if panel is invalid (create() was not yet called).|
 |xcb:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
 |xcb:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
 |xcb:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
@@ -746,6 +758,7 @@ Dframe:modify()
 |xde:create(r)|Creates the element for every player in the provided list|
 |xde:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
 |xde:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xde:id()|Returns the panel's id that was assigned on creation. Returns 0 if panel is invalid (create() was not yet called).|
 |xde:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
 |xde:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
 |xde:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
@@ -834,6 +847,7 @@ Dframe:modify()
 |xdc:create(r)|Creates the element for every player in the provided list|
 |xdc:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
 |xdc:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdc:id()|Returns the panel's id that was assigned on creation. Returns 0 if panel is invalid (create() was not yet called).|
 |xdc:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
 |xdc:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
 |xdc:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
@@ -892,6 +906,7 @@ Dframe:modify()
 |xdb:create(r)|Creates the element for every player in the provided list|
 |xdb:modify()|Applies all changes made to the element for every player in the player's list. Does not create the element again if it got removed!.|
 |xdb:modify(r)|Applies all changes made to the element for every player in the provided list. Does not create the element again if it got removed!.|
+|xdb:id()|Returns the panel's id that was assigned on creation. Returns 0 if panel is invalid (create() was not yet called).|
 |xdb:closePlayer(e)|Closes the element on the specified player but keeps the player inside the element's player list. (Also see remove(E))|
 |xdb:closeAll()|Closes the element on all players in the player's list. Keeps the players inside the element's player list. (Also see removeAll())|
 |xdb:addPlayer(e)|Adds a player to the element's player list. These players will see the object when it's created or modified (see create()/modify()).|
@@ -913,3 +928,4 @@ The functions get extracted automatically so some functions might be missing.
 |---|---|
 |dpropertysheet:addSheet(string name,xdp panel,string icon)|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\dpropertysheet.lua|
 |test()|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\vgui_elements\server\defaultdermafunctions.lua|
+|test()|e2_vgui_core\lua\entities\gmod_wire_expression2\core\custom\load_vgui_elements.lua|
