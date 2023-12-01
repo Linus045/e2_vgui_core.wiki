@@ -1,3 +1,12 @@
+<h2>Simple Examples</h2>
+<ul>
+<li><a href="#chat_controlled_panel">Control panel via chat</a></li>
+<li><a href="#button_interaction">Button Interactions</a></li>
+<li><a href="#vehicle_controlled_panel">Link to vehicle</a></li>
+</ul>
+
+
+<a name="chat_controlled_panel"><h3>Control panel via chat</h3></a>
 A simple panel you can open and close with a chat command.
 ```
 @persist Frame:dframe
@@ -24,6 +33,8 @@ if(chatClk()) {
 ```
 
 <br />
+
+<a name="button_interaction"><h3>Button Interactions</h3></a>
 A simple menu that shows how to interact with buttons.
 
 ```
@@ -84,3 +95,45 @@ if(vguiClk()) {
     }
 }
 ```
+
+<a name="vehicle_controlled_panel"><h3>Link to vehicle</h3></a>
+<details>
+    <summary>[WIP] A simple example using the linkToVehicle() function using the new event system</summary>
+
+```golo
+@name VGUI Vehicle Link
+@persist Frame:dframe EdName:dtextentry BtnPrint:dbutton
+@strict
+
+if(first()) {
+    # HowTo: Spawn this e2 onto a vehicle entity and sit down
+
+    Frame = dframe(1)
+    Frame:setVisible(0) # hides initial panel
+    
+    # link the frame to the vehicle, so it will automatically show/hide when someone sits down
+    Frame:linkToVehicle(entity():isWeldedTo()) 
+    Frame:center()
+    Frame:makePopup()
+    # disable keyboard focus so you can still leave the seat
+    Frame:enableKeyboardInput(0)
+    Frame:showCloseButton(0)
+    Frame:create()
+    
+    EdName = dtextentry(2, Frame)
+    EdName:setPos(20,50)
+    EdName:create()
+    
+    BtnPrint = dbutton(3, Frame)
+    BtnPrint:setPos(20,80)
+    BtnPrint:setText("Print")
+    BtnPrint:create()
+}
+
+event vguiClk(Player:entity, ID:number, Values:table) {
+    if(ID == BtnPrint:id()) {
+        print(EdName:getText(Player))
+    }
+}
+```
+</details>
