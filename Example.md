@@ -406,7 +406,7 @@ if(first()) {
     ModelView:setAmbientLight(vec(255))
     ModelView:setRotateModel(1)
     foreach(_:number, Player:entity=players()) {
-        ModelView:setModel(owner():model())
+        ModelView:setModel(Player:model())
         ModelView:create(array(Player))
     }
 
