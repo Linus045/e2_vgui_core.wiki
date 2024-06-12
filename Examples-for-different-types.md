@@ -8,8 +8,8 @@
 <li><a href="#dpropertysheet">DPropertysheet</a></li>
 <li><a href="#dlistview">DListview</a></li>
 <li><a href="#dpanel">DPanel</a></li>
+<li><a href="#dmodelpanel">DModelpanel</a></li>
 <li><a href="#dspawnicon">DSpawnicon [WIP]</a></li>
-<li><a href="#dmodelpanel">DModelpanel [WIP]</a></li>
 <li><a href="#dlabel">DLabel [WIP]</a></li>
 <li><a href="#dimagebutton">DImagebutton [WIP]</a></li>
 <li><a href="#dframe">DFrame [WIP]</a></li>
@@ -539,5 +539,51 @@ if(first()) {
     #    Pnl:create()    
     #    PnlArray[I, dpanel] = Pnl
     #}
+}
+```
+
+<a name="dmodelpanel"><h3>DModelPanel Example</h3></a>
+```golo
+@name DModelPanel_Example
+@persist Frame:dframe ModelPanel:dmodelpanel Models:array
+
+if(first()) {
+    Frame = dframe(1)
+    Frame:setSize(400,400)
+    Frame:center()
+    Frame:makePopup()
+    Frame:create()
+        
+    ModelPanel = dmodelpanel(2, Frame)
+    ModelPanel:setModel(owner():model())
+    ModelPanel:dock(_DOCK_FILL)
+
+    # This will try to autoadjust the camera's position for each model
+    ModelPanel:autoAdjust()
+
+    ModelPanel:create()
+    
+    Models = array(
+        "models/props_c17/oildrum001.mdl",
+        "models/props_borealis/bluebarrel001.mdl",
+        "models/Cranes/crane_frame.mdl",
+        "models/props_c17/chair02a.mdl"
+    )
+}
+
+event vguiClk(Player:entity, ID:number, Values:table) {
+    if(ID == ModelPanel:id()) {
+        printTable(Values)
+        print("DModelPanel clicked!")
+
+        # change to a new random model
+        ModelPanel:setModel(Models[randint(1,4),string])
+
+        # Only update the model for the player that clicked
+        ModelPanel:modify(array(Player))
+
+        # Retrieve the new model after calling modify() with getModel
+        print("Selected Model: " + ModelPanel:getModel(Player))
+    }
 }
 ```
