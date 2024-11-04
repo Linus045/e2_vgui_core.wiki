@@ -355,11 +355,11 @@ if(first()) {
 event vguiClk(Player:entity, ID:number, Values:table) {
     #check which button got pressed and him to the respective table
     if(ID == ButtonLeft:id()) {
-        VotingResults["RightButton",table]:pushEntity(Player)
+        VotingResults["LeftButton",table]:pushEntity(Player)
         print(Player:name() + " voted: " + LeftbuttonText)
         PlayersWhoVoted:pushEntity(Player)
     }elseif(ID == ButtonRight:id()) {
-        VotingResults["LeftButton",table]:pushEntity(Player)
+        VotingResults["RightButton",table]:pushEntity(Player)
         print(Player:name() + " voted: " + RightbuttonText)
         PlayersWhoVoted:pushEntity(Player)
     }
