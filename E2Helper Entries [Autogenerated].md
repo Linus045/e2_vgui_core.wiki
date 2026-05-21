@@ -114,6 +114,8 @@ Dframe:modify()
 |xdt:getText(e)|Returns the text of the textentry.|
 |xdt:setNumeric(n)|Sets whether the TextEntry is numeric or not. If the TextEntry is numeric, then the user will not be able to type anything except the following characters: 1234567890.-|
 |xdt:getNumeric(e)|Returns whether the TextEntry is numeric.|
+|xdt:setPlaceholderText(s)|Sets the placeholder text of the textentry.|
+|xdt:getPlaceholderText(e)|Returns the placeholder text of the textentry.|
 |xdt:setPos(nn)|Sets the position.|
 |xdt:setPos(xv2)|Sets the position.|
 |xdt:getPos(e)|Returns the position.|
